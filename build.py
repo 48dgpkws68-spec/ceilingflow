@@ -496,6 +496,7 @@ def pdp():
       <details><summary>Retour</summary><div class="a"><p>Vragen over retourneren? Neem contact op via <a href="mailto:{MAIL}" style="text-decoration:underline">{MAIL}</a> of bel {PHONE}. Dan kijken we samen naar je situatie.</p></div></details>
       <details><summary>Montage</summary><div class="a"><p>Ceilingflow plaats je in het bestaande 60×60 plafondrooster, net als een verlichtingsarmatuur. Plafondtegel eruit, Ceilingflow erin, stekker in het stopcontact.</p><p>Gemiddeld minder dan 5 minuten per unit. Geen bouwkundige aanpassingen of speciaal gereedschap nodig. Onderhoud: de luchtinlaat een paar keer per jaar reinigen.</p></div></details>
     </div>
+    <p style="margin-top:14px;font-size:.92rem;opacity:.85">Nu in het stookseizoen: op de laagste stand brengt hij de warme lucht onder het plafond terug naar werkhoogte. <a href="/winter/" data-umami-event="ventilator-naar-winter" style="text-decoration:underline">Zo werkt hij in de winter</a></p>
   </div>
 </div>
 </main>
