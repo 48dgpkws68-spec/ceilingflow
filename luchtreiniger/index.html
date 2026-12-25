@@ -60,6 +60,7 @@
 .st span{display:block;margin-top:6px;color:var(--soft);font-size:15px}
 </style><style>
 .lrg{display:grid;gap:28px;margin-top:40px}
+@media(max-width:899px){.lrg{margin-bottom:40px}}
 @media(min-width:900px){.lrg{grid-template-columns:1fr 1fr}}
 .lrc{background:var(--card,#fff);border-radius:28px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06),0 30px 60px -40px rgba(0,0,0,.35);display:flex;flex-direction:column}
 .lrc img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f1f1f0}
@@ -133,7 +134,7 @@
       <div><i></i><p><b>Antwoord binnen 1 werkdag</b><span>Met een btw-factuur op naam van je organisatie</span></p></div>
     </div>
   </div>
-  <form class="form rv d2" data-offerte action="https://formsubmit.co/nick@gnc-systems.com" method="POST">
+  <form class="form rv d2" data-offerte action="https://formulier.1v1battles.com/sn/ceilingflow" method="POST">
     <input type="hidden" name="formulier" value="Offerte via ceilingflow.nl/luchtreiniger/">
     <input type="hidden" name="_subject" value="Offerteaanvraag Ceilingflow">
     <input type="hidden" name="_next" value="https://ceilingflow.nl/bedankt/">
@@ -166,7 +167,7 @@
   <p style="grid-column:1/-1;font-size:13px">Ceilingflow is een merk van G&amp;C Systems B.V., Kazemat 7, 3905 NR Veenendaal, KvK 09175519, btw NL818579821B01<br>© 2026 Ceilingflow</p>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
-<script src="/assets/shop.js?v=6f0718ed"></script>
+<script src="/assets/shop.js?v=cd5a5773"></script>
 <script>
 document.querySelectorAll('[data-lrq]').forEach(q => q.addEventListener('click', e => {{ const b = e.target.closest('[data-d]'); if (!b) return; const s = q.querySelector('span'); s.textContent = Math.max(1, Math.min(99, +s.textContent + +b.dataset.d)); }}));
 document.querySelectorAll('[data-lr-add]').forEach(b => b.addEventListener('click', () => {{ const k = b.dataset.lrAdd; const q = +document.querySelector('[data-lrq="' + k + '"] span').textContent || 1; window.CF && CF.add(k, q); }}));

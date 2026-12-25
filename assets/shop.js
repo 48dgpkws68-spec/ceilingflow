@@ -133,7 +133,8 @@ const CEILINGFLOW = {
   try { cart = JSON.parse(localStorage.getItem('cf_cart') || '[]').filter(l => ITEMS[l.k] && l.q > 0); } catch (e) {}
   const save = () => { try { localStorage.setItem('cf_cart', JSON.stringify(cart)); } catch (e) {} render(); };
   const count = () => cart.reduce((s, l) => s + l.q, 0);
-  const checkoutUrl = lines => C.SHOP + '/cart/' + lines.map(l => ITEMS[l.k].v + ':' + l.q).join(',');
+  /* locale: zonder dit opent de kassa in het Engels. Volgt de taal van de pagina. */
+  const checkoutUrl = lines => C.SHOP + '/cart/' + lines.map(l => ITEMS[l.k].v + ':' + l.q).join(',') + '?locale=' + (root.lang || 'nl').slice(0, 2);
   function add(k, q) {
     if (!ITEMS[k]) return;
     if (!READY && byK[k]) { toOfferte(k, q); return; }

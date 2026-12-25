@@ -8,7 +8,7 @@ F = json.loads((ROOT / 'data' / 'feiten.json').read_text())
 URL = 'https://ceilingflow.nl'
 PHONE = '+31 6 34 33 38 09'
 MAIL = 'nick@gnc-systems.com'
-FORM = 'https://formsubmit.co/nick@gnc-systems.com'  # alleen zonder JavaScript; shop.js probeert eerst de eigen ontvanger en dan FormSubmit
+FORM = 'https://formulier.1v1battles.com/sn/ceilingflow'  # eigen ontvanger, ook zonder JavaScript; shop.js valt bij een storing terug op FormSubmit
 BOL = 'https://www.bol.com/nl/nl/p/pegasus-depot-ceilingflow-plafondventilator-595-x-595-mm-voor-systeemplafonds-plug-and-play-met-afstandsbediening-wit/9300000401948628/'
 INDEXNOW_KEY = '80b241ecbc03c31a2ef300d09e441a73'
 LASTMOD = ROOT / '.lastmod.json'  # pad -> hash + datum; lastmod verspringt alleen als een pagina echt verandert (Jekyll serveert dotfiles niet)
@@ -1009,6 +1009,7 @@ LR_FAQ = [
 ]
 LR_CSS = """<style>
 .lrg{display:grid;gap:28px;margin-top:40px}
+@media(max-width:899px){.lrg{margin-bottom:40px}}
 @media(min-width:900px){.lrg{grid-template-columns:1fr 1fr}}
 .lrc{background:var(--card,#fff);border-radius:28px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06),0 30px 60px -40px rgba(0,0,0,.35);display:flex;flex-direction:column}
 .lrc img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f1f1f0}
