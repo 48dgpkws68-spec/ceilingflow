@@ -17,7 +17,7 @@
 - Hoogte van de unit: 166 mm
 - Gewicht: 5,5 kg
 - Luchtverplaatsing: 130 m³ per minuut op de hoogste stand, opgave fabrikant bij 60 Hz
-- Vermogen: 27 W laagste stand, 41 W hoogste stand
+- Vermogen: 27 W laagste stand, 41 W hoogste stand, opgave fabrikant bij 60 Hz
 - Rendement: 3,16 m³ per minuut per watt, opgave fabrikant bij 60 Hz
 - Geluid, gemeten op 1 m: Ongeveer 40 dB(A) laagste, 48 middelste, 50 dB(A) hoogste stand
 - Geluid, opgave fabrikant: 35 dB(A) laagste, 47 dB(A) hoogste stand, zonder meetafstand
@@ -33,7 +33,7 @@
 - Vast plafond: Met opbouwframe: wit 24-0013, zwart 24-0113
 - Artikelnummer: 24-0009 (wit), 24-0008 (zwart)
 
-Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant. De luchtverplaatsing is opgegeven bij 60 Hz, op het Nederlandse net van 50 Hz kan die lager uitvallen. Het geluid op 1 meter is gemeten door een onafhankelijk testlab.
+Luchtverplaatsing, vermogen, rendement, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant. Luchtverplaatsing en vermogen zijn opgegeven bij 60 Hz, op het Nederlandse net van 50 Hz kunnen ze afwijken. Het geluid op 1 meter is gemeten door een onafhankelijk testlab.
 
 ## Wat hij wel en niet doet
 
@@ -61,11 +61,11 @@ Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven va
 
 ## English
 
-Ceilingflow is an air circulation fan that takes the place of one tile in a 600 x 600 mm suspended ceiling. It keeps the air in the room moving, does not bring in outdoor air and does not lower the temperature. 27 to 41 W, 5.5 kg, about 40 to 50 dB(A) measured at 1 m, one unit per 12 m² (manufacturer's recommendation). Prices on request. Overview: https://ceilingflow.nl/en/ · specification text: https://ceilingflow.nl/en/specification/ · become a dealer: https://ceilingflow.nl/en/dealers/ · project quote: https://ceilingflow.nl/en/quote/
+Ceilingflow is an air circulation fan that takes the place of one tile in a 600 x 600 mm suspended ceiling. It keeps the air in the room moving, does not bring in outdoor air and does not lower the temperature. 27 to 41 W (manufacturer's data at 60 Hz), 5.5 kg, about 40 to 50 dB(A) measured at 1 m, one unit per 12 m² (manufacturer's recommendation). Prices on request. Overview: https://ceilingflow.nl/en/ · specification text: https://ceilingflow.nl/en/specification/ · become a dealer: https://ceilingflow.nl/en/dealers/ · project quote: https://ceilingflow.nl/en/quote/
 
 ## Français
 
-Ceilingflow est un brasseur d'air qui prend la place d'une dalle dans un faux plafond de 600 x 600 mm. Il met l'air de la pièce en mouvement, n'apporte pas d'air neuf et n'abaisse pas la température. 27 à 41 W, 5,5 kg, environ 40 à 50 dB(A) mesurés à 1 m, un appareil pour 12 m² (recommandation du fabricant). Prix sur demande. Présentation : https://ceilingflow.nl/fr/ · texte CCTP : https://ceilingflow.nl/fr/cctp/ · devenir distributeur : https://ceilingflow.nl/fr/distributeurs/ · devis : https://ceilingflow.nl/fr/devis/
+Ceilingflow est un brasseur d'air qui prend la place d'une dalle dans un faux plafond de 600 x 600 mm. Il met l'air de la pièce en mouvement, n'apporte pas d'air neuf et n'abaisse pas la température. 27 à 41 W (donnée du fabricant à 60 Hz), 5,5 kg, environ 40 à 50 dB(A) mesurés à 1 m, un appareil pour 12 m² (recommandation du fabricant). Prix sur demande. Présentation : https://ceilingflow.nl/fr/ · texte CCTP : https://ceilingflow.nl/fr/cctp/ · devenir distributeur : https://ceilingflow.nl/fr/distributeurs/ · devis : https://ceilingflow.nl/fr/devis/
 
 ## Pagina's
 
@@ -92,12 +92,12 @@ Ceilingflow est un brasseur d'air qui prend la place d'une dalle dans un faux pl
 - [Become a Ceilingflow dealer in Europe](https://ceilingflow.nl/en/dealers/): For distributors, electrical wholesalers and ceiling contractors: what the 600 x 600 mm ceiling fan is, who buys it, what we supply and how to apply.
 - [Project quote for ceiling tile fans · Ceilingflow](https://ceilingflow.nl/en/quote/): List your sites and rooms, see how many units you need and receive a project quote for Ceilingflow ceiling tile fans.
 - [Privacy statement · Ceilingflow](https://ceilingflow.nl/en/privacy/): Which personal data Ceilingflow.nl receives through its request forms, what we use it for, which services we use and what your rights are.
-- [Ventilateur pour faux plafond 60x60, brasseur d’air encastré](https://ceilingflow.nl/fr/): Brasseur d’air qui remplace une dalle de faux plafond 600 x 600 mm. 27 à 41 W, 5,5 kg, télécommande fournie. Écoles, crèches, soins et bureaux.
+- [Ventilateur pour faux plafond 60x60 : brasseur d’air](https://ceilingflow.nl/fr/): Brasseur d’air qui remplace une dalle de faux plafond 600 x 600 mm. 27 à 41 W, 5,5 kg, télécommande fournie. Écoles, crèches, soins et bureaux.
 - [Brasseur d’air pour école et crèche, dalle 600x600](https://ceilingflow.nl/fr/ecoles-creches/): Un brasseur d’air dans le faux plafond, rien au sol. Nombre d’appareils par salle, niveau sonore mesuré et limites de l’appareil.
 - [Combien de brasseurs d’air par salle ? · Ceilingflow](https://ceilingflow.nl/fr/calculateur/): Indiquez la surface et la hauteur sous plafond. Le calculateur donne le nombre d’appareils et la consommation électrique.
 - [Texte CCTP : brasseur d’air en faux plafond 600x600](https://ceilingflow.nl/fr/cctp/): Copiez le texte CCTP du brasseur d’air Ceilingflow, téléchargez la fiche technique et vérifiez ossature, poids, alimentation et hauteur de pose.
 - [Devenir distributeur de brasseurs d’air Ceilingflow](https://ceilingflow.nl/fr/distributeurs/): Grossistes, plaquistes et installateurs : ce qu’est ce brasseur d’air pour faux plafond, qui l’achète, ce que nous fournissons et comment nous rejoindre.
-- [Devis pour brasseurs d’air en faux plafond · Ceilingflow](https://ceilingflow.nl/fr/devis/): Indiquez vos sites et vos salles, voyez le nombre d’appareils et recevez un devis pour les brasseurs d’air Ceilingflow.
+- [Devis pour brasseurs d’air en faux plafond · Ceilingflow](https://ceilingflow.nl/fr/devis/): Indiquez vos sites et vos salles, voyez le nombre d’appareils et demandez un devis pour les brasseurs d’air Ceilingflow.
 - [Politique de confidentialité · Ceilingflow](https://ceilingflow.nl/fr/confidentialite/): Quelles données Ceilingflow.nl reçoit par ses formulaires, ce que nous en faisons, quels services nous utilisons et quels sont vos droits.
 
 Sitemap: https://ceilingflow.nl/sitemap.xml

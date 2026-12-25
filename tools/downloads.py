@@ -15,6 +15,17 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 PRIJSPEIL = 'december 2026'
 
 
+def word_taal(d, taal):
+    """Spellingcontrole van Word in de taal van de tekst, anders staat alles rood onderstreept."""
+    from docx.oxml.ns import qn
+    code = {'nl': 'nl-NL', 'en': 'en-GB', 'fr': 'fr-FR', 'de': 'de-DE'}[taal]
+    langs = d.styles.element.findall('.//' + qn('w:lang'))
+    assert langs, 'geen w:lang in de standaardstijl'
+    for x in langs:
+        x.set(qn('w:val'), code)
+    d.core_properties.language = code
+
+
 def bestek():
     from docx import Document
     from docx.shared import Pt, Cm
@@ -32,6 +43,7 @@ def bestek():
         c[0].paragraphs[0].add_run(a).bold = True; c[1].paragraphs[0].add_run(w)
     p = d.add_paragraph(); p.paragraph_format.space_before = Pt(12)
     p.add_run(f'Vragen of een projectofferte: {b.PHONE}, {b.MAIL}, ceilingflow.nl/projectofferte')
+    word_taal(d, 'nl')
     d.save(UIT / 'ceilingflow-bestektekst.docx')
 
 
@@ -52,7 +64,7 @@ def productblad():
 <div class="top"><div class="logo">{b.LOGO}<span>Ceiling<i>flow</i></span></div><p>Productblad · {PRIJSPEIL}</p></div>
 <div class="kop"><div><h1>Plafondventilator voor het 60×60 systeemplafond</h1><p>Vervangt één plafondplaat en laat de lucht in de ruimte bewegen. De vloer blijft vrij en er is geen luchtkanaal of buitenunit nodig.</p></div><img src="{img('wit-hoek')}" alt=""></div>
 <div class="vier"><div><b>130 m³</b><span>lucht per minuut, hoogste stand</span></div><div><b>27 tot 41 W</b><span>laagste en hoogste stand</span></div><div><b>5,5 kg</b><span>gewicht per unit</span></div><div><b>€299</b><span>excl. btw per unit, prijspeil {PRIJSPEIL}</span></div></div>
-<div class="twee"><div><h2>Technische gegevens</h2><table>{specs}</table><p class="noot">Luchtverplaatsing, rendement en draaiuren zijn opgaven van de fabrikant. Op het Nederlandse net van 50 Hz kan de luchtverplaatsing lager uitvallen. Het geluid is op 1 meter afstand gemeten door een onafhankelijk testlab. De fabrikant geeft zelf 35 dB(A) laag en 47 dB(A) hoog op, zonder meetafstand.</p></div>
+<div class="twee"><div><h2>Technische gegevens</h2><table>{specs}</table><p class="noot">Luchtverplaatsing, vermogen, rendement en draaiuren zijn opgaven van de fabrikant. Op het Nederlandse net van 50 Hz kunnen luchtverplaatsing en vermogen afwijken. Het geluid is op 1 meter afstand gemeten door een onafhankelijk testlab. De fabrikant geeft zelf 35 dB(A) laag en 47 dB(A) hoog op, zonder meetafstand.</p></div>
 <div><h2>Aantal per ruimte</h2><table class="aantal"><tr><th>Ruimte</th><th>Hele ruimte</th><th>De helft ervan</th></tr>{aantal}</table><p class="noot">Fabrikantadvies: 1 unit per 12 m² bij een plafond van 2,5 tot 2,8 meter. Afgerond op hele units.</p>
 <div class="blok"><h2>Bestellen</h2><table><tr><th>24-0009</th><td>Ceilingflow wit</td></tr><tr><th>24-0008</th><td>Ceilingflow zwart</td></tr><tr><th>24-0013</th><td>Opbouwframe wit</td></tr><tr><th>24-0113</th><td>Opbouwframe zwart</td></tr></table><p class="noot">Afstandsbediening inbegrepen. Het opbouwframe is voor een vast plafond. Vanaf 25 units een staffelprijs in de offerte.</p></div>
 <div class="blok"><h2>Goed om te weten</h2><p>Ceilingflow voert geen buitenlucht aan, filtert niet en verlaagt de luchttemperatuur niet. Vraag de plafondleverancier of extra ophanging nodig is.</p></div></div></div>
@@ -74,7 +86,7 @@ def bestek_taal(T, uit=UIT):
     (uit / f'{naam}.txt').write_text(intl.spectekst(T))
     d = Document()
     nu = datetime.datetime(2026, 12, 25, 9, 0)
-    cp = d.core_properties; cp.author = cp.last_modified_by = 'Ceilingflow'; cp.title = s['kop']; cp.comments = ''; cp.language = T['taal']; cp.created = cp.modified = nu
+    cp = d.core_properties; cp.author = cp.last_modified_by = 'Ceilingflow'; cp.title = s['kop']; cp.comments = ''; cp.created = cp.modified = nu
     st = d.styles['Normal']; st.font.name = 'Arial'; st.font.size = Pt(10.5); st.paragraph_format.space_after = Pt(4)
     d.sections[0].page_width, d.sections[0].page_height = Cm(21), Cm(29.7)
     d.sections[0].left_margin = d.sections[0].right_margin = Cm(2.2)
@@ -86,6 +98,7 @@ def bestek_taal(T, uit=UIT):
         c[0].paragraphs[0].add_run(a).bold = True; c[1].paragraphs[0].add_run(w)
     p = d.add_paragraph(); p.paragraph_format.space_before = Pt(12)
     p.add_run(f"{T['bladtekst']['vraag']}{T['dubbel']}{b.PHONE}, {b.MAIL}, {T['bladtekst']['pad']}")
+    word_taal(d, T['taal'])
     d.save(uit / f'{naam}.docx')
 
 

@@ -240,6 +240,11 @@ def landen(T, zonder=(), anders=''):
     return f'<option value="">{T["f"]["kies"]}</option>{o(eerst)}{o(rest)}' + (f'<option value="Ander land">{anders}</option>' if anders else '')
 
 
+def landnoot(land, t):
+    """Regel onder de landkeuze, alleen zichtbaar als dat land gekozen is (form.js)."""
+    return f'<p class="advies" data-landnoot="{land}" hidden role="status">{t}</p>'
+
+
 def formvoet(T, knop):
     f = T['f']
     return f'''<button class="btn acc" type="submit">{knop}</button>
@@ -262,7 +267,7 @@ def dealers(T):
     form = f'''<form class="form" data-form="dealer" action="{b.FORM}" method="POST">
     {verborgen(T, 'Dealeraanvraag')}
     <div class="two"><label>{f['bedrijf']}<input name="organisatie" required autocomplete="organization"></label><label>{f['land']}<select name="land" required>{landen(T)}</select></label></div>
-    <p class="advies" data-landnoot hidden role="status">{f['duitsland']}</p>
+    {landnoot('Duitsland', f['duitsland'])}{landnoot('Frankrijk', f['frankrijkdealer'])}
     <div class="two"><label>{f['soort']}<select name="soort_bedrijf" required><option value="">{f['kies']}</option>{opties(BEDRIJFSSOORT, f['soorten'])}</select></label><label>{f['aantal']}<select name="verwacht_aantal"><option value="">{f['kies']}</option>{opties(AANTALLEN, f['aantallen'])}</select></label></div>
     <div class="two"><label>{f['naam']}<input name="naam" required autocomplete="name"></label><label>{f['email']}<input type="email" name="email" required autocomplete="email"></label></div>
     <div class="two"><label>{f['tel']}<input type="tel" name="telefoon" autocomplete="tel"></label><label>{f['site']}<input type="text" name="website" inputmode="url" autocomplete="url"></label></div>
@@ -399,6 +404,7 @@ def quote(T):
       <div class="two"><label>{f['naam']}<input name="naam" required autocomplete="name"></label><label>{f['organisatie']}<input name="organisatie" autocomplete="organization"></label></div>
       <div class="two"><label>{f['email']}<input type="email" name="email" required autocomplete="email"></label><label>{f['tel']}<input type="tel" name="telefoon" autocomplete="tel"></label></div>
       <div class="two"><label>{f['projectland']}<select name="land" required>{landen(T, () if 'de' in LIVE else ('Duitsland',), f['anderland'])}</select></label><label>{f['locatie']}<select name="locatie"><option value="">{f['kies']}</option>{opties(LOCATIES, f['locaties'])}</select></label></div>
+      {landnoot('Frankrijk', f['frankrijk'])}
       <label>{f['kleur']}<select name="kleur">{opties(KLEUREN, f['kleuren'])}</select></label>
       <label>{f['bericht']}<textarea name="bericht" placeholder="{f['offertehint']}"></textarea></label>
       {formvoet(T, q['knop'])}
@@ -422,6 +428,8 @@ def thanks(T):
 def feiten_kloppen(T):
     """De cijfers in de specificaties moeten gelijk zijn aan data/feiten.json."""
     F, blob = b.F, kaal(json.dumps([T['specs'], T['spectekst']['regels']], ensure_ascii=False)).replace('\\u00a0', ' ').replace('\u00a0', ' ')
+    if blob.count('60 Hz') < 4:  # luchtverplaatsing en vermogen, in de specificaties en in de tekst
+        raise SystemExit(f"intl {T['taal']}: vermeld 60 Hz bij luchtverplaatsing en vermogen")
     n = lambda x: str(x) if T['taal'] == 'en' else str(x).replace('.', ',')
     g = F['geluid_gemeten_1m_db']
     for w in [str(F['hoogte_mm']), n(F['gewicht_kg']), f"{F['vermogen_laag_w']} W", f"{F['vermogen_hoog_w']} W", str(F['lucht_m3_min']), str(F['m2_per_unit']) + ' m²', '60 Hz', F['artikel']['Wit'], F['artikel']['Zwart'], F['opbouwframe']['Wit'], F['opbouwframe']['Zwart'],

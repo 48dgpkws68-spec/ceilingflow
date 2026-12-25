@@ -20,7 +20,7 @@ ORG = {"@type": "Organization", "@id": "https://ceilingflow.nl/#org", "name": "C
        "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": BEDRIJF["kvk"]},
        "address": {"@type": "PostalAddress", "streetAddress": BEDRIJF["straat"], "postalCode": BEDRIJF["postcode"], "addressLocality": BEDRIJF["plaats"], "addressCountry": "NL"},
        "sameAs": ["https://www.linkedin.com/company/ceilingflow/"],
-       "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+31634333809", "email": MAIL, "availableLanguage": "nl"}}
+       "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+31634333809", "email": MAIL}}
 WEBSITE = {"@type": "WebSite", "@id": "https://ceilingflow.nl/#website", "name": "Ceilingflow", "url": "https://ceilingflow.nl/", "inLanguage": "nl", "publisher": {"@id": "https://ceilingflow.nl/#org"}}
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">'
 ICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230d0f10%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2218%22 fill=%22none%22 stroke=%22%23ff5a1f%22 stroke-width=%225%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%225%22 fill=%22%23eef0ee%22/%3E%3C/svg%3E">'
@@ -76,7 +76,7 @@ HOME_FAQ = [VRAAG[k] for k in ('past', 'aantal', 'geluid', 'temperatuur', 'monta
 PDP_FAQ = [VRAAG[k] for k in ('past', 'aantal', 'geluid', 'stroom', 'montage', 'vast', 'temperatuur', 'winter', 'onderhoud', 'verzending', 'retour', 'naastled', 'zonderlamp', 'metlamp')]
 
 SPECS = [("Rooster", "Vervangt één plaat van 60×60 cm"), ("Hoogte van de unit", "166 mm"), ("Gewicht", "5,5 kg"),
-         ("Luchtverplaatsing", "130 m³ per minuut op de hoogste stand, opgave fabrikant bij 60 Hz"), ("Vermogen", "27 W laagste stand, 41 W hoogste stand"),
+         ("Luchtverplaatsing", "130 m³ per minuut op de hoogste stand, opgave fabrikant bij 60 Hz"), ("Vermogen", "27 W laagste stand, 41 W hoogste stand, opgave fabrikant bij 60 Hz"),
          ("Rendement", "3,16 m³ per minuut per watt, opgave fabrikant bij 60 Hz"),
          ("Geluid, gemeten op 1 m", "Ongeveer 40 dB(A) laagste, 48 middelste, 50 dB(A) hoogste stand"), ("Geluid, opgave fabrikant", "35 dB(A) laagste, 47 dB(A) hoogste stand, zonder meetafstand"), ("Standen", "3 snelheden en een ronddraaiende luchtstroom"),
          ("Bediening", "Afstandsbediening inbegrepen, ook te bedienen op de unit"), ("Spanning", "220 tot 230 V, kabel met stekker"),
@@ -88,7 +88,7 @@ SPECS = [("Rooster", "Vervangt één plaat van 60×60 cm"), ("Hoogte van de unit
 
 def specs_html():
     vast = lambda t: re.sub(r'(\d) (mm|kg|W|V|m³|m²|m|dB|cm|inch|unit)\b', lambda m: m.group(1) + '\u00a0' + m.group(2), t)
-    return '<dl class="specs">' + ''.join(f'<dt>{a}</dt><dd>{vast(b)}</dd>' for a, b in SPECS) + '</dl><p class="noot">Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant. De luchtverplaatsing is opgegeven bij 60 Hz, op het Nederlandse net van 50 Hz kan die lager uitvallen. Het geluid op 1 meter is gemeten door een onafhankelijk testlab.</p>'
+    return '<dl class="specs">' + ''.join(f'<dt>{a}</dt><dd>{vast(b)}</dd>' for a, b in SPECS) + '</dl><p class="noot">Luchtverplaatsing, vermogen, rendement, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant. Luchtverplaatsing en vermogen zijn opgegeven bij 60 Hz, op het Nederlandse net van 50 Hz kunnen ze afwijken. Het geluid op 1 meter is gemeten door een onafhankelijk testlab.</p>'
 
 
 def productinfo_206():
@@ -1398,11 +1398,11 @@ BESTEK = [
     ("Omschrijving", "Leveren en aanbrengen van een ventilator die de plaats inneemt van één plafondplaat in een systeemplafond met rastermaat 600 x 600 mm, zonder luchtkanaal."),
     ("Functie", "De lucht in de ruimte laten circuleren. Het toestel voert geen buitenlucht toe, filtert niet en verlaagt de luchttemperatuur niet."),
     ("Luchtverplaatsing", "130 m³/min op de hoogste stand (opgave fabrikant bij 60 Hz)."),
-    ("Opgenomen vermogen", "27 W op de laagste tot 41 W op de hoogste stand."),
+    ("Opgenomen vermogen", "27 W op de laagste tot 41 W op de hoogste stand (opgave fabrikant bij 60 Hz)."),
     ("Voeding", "220 tot 230 V, aansluitkabel met stekker op een wandcontactdoos boven het plafond."),
     ("Geluidsdrukniveau", "Ongeveer 40 dB(A) op de laagste, 48 dB(A) op de middelste en 50 dB(A) op de hoogste stand, gemeten op 1 m afstand door een onafhankelijk testlaboratorium (ISO 7779)."),
     ("Regeling", "Drie standen en ronddraaiende luchtstroom, met infrarood afstandsbediening (bijgeleverd)."),
-    ("Afmeting en gewicht", "Hoogte toestel 166 mm, gewicht 5,5 kg."),
+    ("Afmeting en gewicht", "Hoogte toestel 166 mm, gewicht 5,5 kg. De rand ligt in het rooster, het toestel steekt onder het plafond uit."),
     ("Kast", "ABS, kleur wit of zwart."),
     ("Montagehoogte", "Hoger dan 2,3 m boven de afgewerkte vloer."),
     ("Aantal", "Eén toestel per 12 m² bij een plafondhoogte van 2,5 tot 2,8 m (advies fabrikant)."),
@@ -1417,7 +1417,7 @@ def bestek_txt():
 
 
 INST_FAQ = [
-    ("Welke stroomvoorziening is er nodig?", "Een stopcontact boven het plafond, 220 tot 230 V. De unit heeft een kabel met stekker en gebruikt 41 W op de hoogste stand. Vier units in één lokaal vragen samen dus 164 W."),
+    ("Welke stroomvoorziening is er nodig?", "Een stopcontact boven het plafond, 220 tot 230 V. De unit heeft een kabel met stekker en gebruikt volgens de fabrikant 41 W op de hoogste stand (bij 60 Hz). Vier units in één lokaal vragen samen dus 164 W."),
     ("Hoe zwaar wordt het plafond belast?", "Eén unit weegt 5,5 kg en hangt op de plek van één plaat van 0,36 m². Dat komt neer op ruim 15 kg per m² in dat ene rastervak. Of het raster dat draagt, verschilt per plafondsysteem. Vraag het na bij de leverancier en hang de unit zo nodig extra op."),
     ("Hoeveel ruimte is er boven het plafond nodig?", "De unit is in totaal 166 mm hoog en steekt voor een deel onder het plafond uit. Houd ook ruimte vrij voor de kabel en stekker en om de unit in het raster te kantelen. Stuur ons bij weinig hoogte de maat, dan kijken we mee. Plaats bij twijfel eerst één unit."),
     ("Past hij in een raster van 60×120 cm?", "Dat kan vaak. Je zaagt de plaat van 60×120 cm doormidden, de unit komt op de plek van de ene helft. Hij steunt dan aan drie kanten op het raster in plaats van vier. Laat de plafondleverancier bevestigen dat het raster dat draagt en hang de unit zo nodig extra op."),
@@ -1435,7 +1435,7 @@ def installateur():
         ('/downloads/ceilingflow-bestektekst.txt', ' download', 'bestek-download', 'Bestektekst als platte tekst', 'Voor in je calculatie- of besteksoftware.')))
     maten = '<dl class="specs">' + ''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in (
         ("Raster", "60×60 cm, vervangt één plaat"), ("Hoogte van de unit", "166 mm in totaal"), ("Gewicht", "5,5 kg per unit"), ("Belasting in het rastervak", "Ruim 15 kg per m² (5,5 kg op 0,36 m²)"),
-        ("Ophanghoogte", "Hoger dan 2,3 m boven de vloer"), ("Aansluiting", "Kabel met stekker, 220 tot 230 V"), ("Vermogen", "27 W laag, 41 W hoog"), ("Vier units samen", "164 W op de hoogste stand"),
+        ("Ophanghoogte", "Hoger dan 2,3 m boven de vloer"), ("Aansluiting", "Kabel met stekker, 220 tot 230 V"), ("Vermogen", "27 W laag, 41 W hoog (opgave fabrikant bij 60 Hz)"), ("Vier units samen", "164 W op de hoogste stand"),
         ("Geluid op 1 meter", "Ongeveer 40, 48 en 50 dB(A)"), ("Omgeving", "Droge binnenruimtes"), ("Artikelnummers", "24-0009 wit, 24-0008 zwart"), ("Opbouwframe vast plafond", "24-0013 wit, 24-0113 zwart"))) + '</dl>'
     h = zak_head('Inbouwventilator systeemplafond 60x60: bestek · Ceilingflow', 'Maten, gewicht, aansluiting en bestektekst van de Ceilingflow inbouwventilator voor het 60x60 systeemplafond. Met productblad en projectofferte.', '/installateur/', 'Installateurs en inkoop', INST_FAQ)
     body = nav('/installateur/') + '<main>\n' + kop('Installateurs en inkoop', 'Voor installateurs, plafondbedrijven en inkoop', 'Inbouwventilator voor het <em>60×60</em> systeemplafond.', 'Maten, gewicht, aansluiting en bestektekst bij elkaar. De bestektekst kopieer je zo in je eigen document.',
@@ -1478,7 +1478,7 @@ def vergelijken():
     rijen = [
         ("Prijs incl. btw", "€361,79", "€178,70 in een Duitse webwinkel", "€81,84 in een Spaanse webwinkel"),
         ("Luchtverplaatsing, eigen opgave", "130 m³ per minuut bij 60 Hz", "99 m³ per minuut bij 50 Hz", f"{rond(es_m3)} m³ per minuut (2.600 m³ per uur), zonder vermelding van de frequentie"),
-        ("Vermogen", "27 tot 41 W", "39 tot 52 W", "50 tot 60 W"),
+        ("Vermogen", "27 tot 41 W, opgave bij 60 Hz", "39 tot 52 W", "50 tot 60 W"),
         ("Standen", "3 en een ronddraaiende luchtstroom", "3 en een draaiend rooster", "3"),
         ("Gaat vanzelf uit", "Nee", "Ja, na 2, 4 of 6 uur", "Ja, na 2 tot 4 uur"),
     ]
@@ -1567,7 +1567,7 @@ def llms(pages):
 
 {specs}
 
-Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant. De luchtverplaatsing is opgegeven bij 60 Hz, op het Nederlandse net van 50 Hz kan die lager uitvallen. Het geluid op 1 meter is gemeten door een onafhankelijk testlab.
+Luchtverplaatsing, vermogen, rendement, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant. Luchtverplaatsing en vermogen zijn opgegeven bij 60 Hz, op het Nederlandse net van 50 Hz kunnen ze afwijken. Het geluid op 1 meter is gemeten door een onafhankelijk testlab.
 
 ## Wat hij wel en niet doet
 
@@ -1595,11 +1595,11 @@ Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven va
 
 ## English
 
-Ceilingflow is an air circulation fan that takes the place of one tile in a 600 x 600 mm suspended ceiling. It keeps the air in the room moving, does not bring in outdoor air and does not lower the temperature. 27 to 41 W, 5.5 kg, about 40 to 50 dB(A) measured at 1 m, one unit per 12 m² (manufacturer's recommendation). Prices on request. Overview: {URL}/en/ · specification text: {URL}/en/specification/ · become a dealer: {URL}/en/dealers/ · project quote: {URL}/en/quote/
+Ceilingflow is an air circulation fan that takes the place of one tile in a 600 x 600 mm suspended ceiling. It keeps the air in the room moving, does not bring in outdoor air and does not lower the temperature. 27 to 41 W (manufacturer's data at 60 Hz), 5.5 kg, about 40 to 50 dB(A) measured at 1 m, one unit per 12 m² (manufacturer's recommendation). Prices on request. Overview: {URL}/en/ · specification text: {URL}/en/specification/ · become a dealer: {URL}/en/dealers/ · project quote: {URL}/en/quote/
 
 ## Français
 
-Ceilingflow est un brasseur d'air qui prend la place d'une dalle dans un faux plafond de 600 x 600 mm. Il met l'air de la pièce en mouvement, n'apporte pas d'air neuf et n'abaisse pas la température. 27 à 41 W, 5,5 kg, environ 40 à 50 dB(A) mesurés à 1 m, un appareil pour 12 m² (recommandation du fabricant). Prix sur demande. Présentation : {URL}/fr/ · texte CCTP : {URL}/fr/cctp/ · devenir distributeur : {URL}/fr/distributeurs/ · devis : {URL}/fr/devis/
+Ceilingflow est un brasseur d'air qui prend la place d'une dalle dans un faux plafond de 600 x 600 mm. Il met l'air de la pièce en mouvement, n'apporte pas d'air neuf et n'abaisse pas la température. 27 à 41 W (donnée du fabricant à 60 Hz), 5,5 kg, environ 40 à 50 dB(A) mesurés à 1 m, un appareil pour 12 m² (recommandation du fabricant). Prix sur demande. Présentation : {URL}/fr/ · texte CCTP : {URL}/fr/cctp/ · devenir distributeur : {URL}/fr/distributeurs/ · devis : {URL}/fr/devis/
 
 ## Pagina's
 

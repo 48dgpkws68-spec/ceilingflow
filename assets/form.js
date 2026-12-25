@@ -28,7 +28,9 @@
       root.dataset.kleur = k; try { localStorage.setItem('cf_kleur', k); } catch (e) {}
       const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = k === 'zwart' ? '#0b0c0d' : '#eef0ee';
       document.querySelectorAll('[data-set-kleur]').forEach(b => b.setAttribute('aria-pressed', b.dataset.setKleur === k));
+      document.querySelectorAll('select[name=kleur]').forEach(s => { if (!s.dataset.touched) s.value = k === 'zwart' ? 'Zwart' : 'Wit'; });
     };
+    document.querySelectorAll('select[name=kleur]').forEach(s => s.addEventListener('change', () => s.dataset.touched = 1));
     kleur(root.dataset.kleur === 'zwart' ? 'zwart' : 'wit');
     document.addEventListener('click', e => { const b = e.target.closest('[data-set-kleur]'); if (b) kleur(b.dataset.setKleur); });
   }
@@ -50,8 +52,8 @@
   }).filter(Boolean).join('\n');
   document.querySelectorAll('form[data-form]').forEach(f => {
     const b = f.querySelector('[type=submit]'), fout = f.querySelector('[data-fout]'), was = b.textContent, dealer = f.dataset.form === 'dealer';
-    const land = f.elements.land, let_ = f.querySelector('[data-landnoot]');
-    if (land && let_) { const kijk = () => { let_.hidden = land.value !== 'Duitsland'; }; land.addEventListener('change', kijk); kijk(); }
+    const land = f.elements.land, noten = f.querySelectorAll('[data-landnoot]');
+    if (land && noten.length) { const kijk = () => noten.forEach(n => { n.hidden = land.value !== n.dataset.landnoot; }); land.addEventListener('change', kijk); kijk(); }
     f.addEventListener('submit', async e => {
       e.preventDefault();
       if (b.disabled) return;

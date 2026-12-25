@@ -1,13 +1,13 @@
-Brasseur d’air encastré pour faux plafond 600 x 600 mm
+Brasseur d’air pour faux plafond 600 x 600 mm
 
 Description : Fourniture et pose d’un brasseur d’air prenant la place d’une dalle dans un faux plafond démontable à ossature 600 x 600 mm, sans raccordement à un réseau de gaines.
 Fonction : Mise en mouvement de l’air du local. L’appareil n’apporte pas d’air neuf, ne filtre pas l’air et n’abaisse pas la température de l’air.
 Débit d’air : 130 m³/min en grande vitesse (donnée du fabricant à 60 Hz).
-Puissance absorbée : 27 W en petite vitesse à 41 W en grande vitesse.
+Puissance absorbée : De 27 W en petite vitesse à 41 W en grande vitesse (donnée du fabricant à 60 Hz).
 Alimentation : 220 à 230 V, cordon avec fiche européenne, prise de courant à prévoir au-dessus du faux plafond.
 Niveau de pression acoustique : Environ 40 dB(A) en petite vitesse, 48 dB(A) en vitesse moyenne et 50 dB(A) en grande vitesse, mesuré à 1 m par un laboratoire d’essais indépendant (ISO 7779).
 Commande : Trois vitesses et diffusion rotative, télécommande infrarouge fournie.
-Dimensions et poids : Hauteur de l’appareil 166 mm, poids 5,5 kg.
+Dimensions et poids : Hauteur de l’appareil 166 mm, poids 5,5 kg. Le bord repose sur l’ossature, l’appareil dépasse sous le plafond.
 Enveloppe : ABS, coloris blanc ou noir.
 Environnement : Locaux intérieurs secs.
 Hauteur d’installation : Plus de 2,30 m au-dessus du sol fini.
