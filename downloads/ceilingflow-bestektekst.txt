@@ -2,7 +2,7 @@ Plafondventilator voor systeemplafond 600 x 600 mm
 
 Omschrijving: Leveren en aanbrengen van een ventilator die de plaats inneemt van één plafondplaat in een systeemplafond met rastermaat 600 x 600 mm, zonder luchtkanaal.
 Functie: De lucht in de ruimte laten circuleren. Het toestel voert geen buitenlucht toe, filtert niet en verlaagt de luchttemperatuur niet.
-Luchtverplaatsing: 130 m³/min op de hoogste stand (opgave fabrikant).
+Luchtverplaatsing: 130 m³/min op de hoogste stand (opgave fabrikant bij 60 Hz).
 Opgenomen vermogen: 27 W op de laagste tot 41 W op de hoogste stand.
 Voeding: 220 tot 230 V, aansluitkabel met stekker op een wandcontactdoos boven het plafond.
 Geluidsdrukniveau: Ongeveer 40 dB(A) op de laagste, 48 dB(A) op de middelste en 50 dB(A) op de hoogste stand, gemeten op 1 m afstand door een onafhankelijk testlaboratorium (ISO 7779).

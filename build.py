@@ -75,8 +75,8 @@ HOME_FAQ = [VRAAG[k] for k in ('past', 'aantal', 'geluid', 'temperatuur', 'monta
 PDP_FAQ = [VRAAG[k] for k in ('past', 'aantal', 'geluid', 'stroom', 'montage', 'vast', 'temperatuur', 'winter', 'onderhoud', 'verzending', 'retour', 'naastled', 'zonderlamp', 'metlamp')]
 
 SPECS = [("Rooster", "Vervangt één plaat van 60×60 cm"), ("Hoogte van de unit", "166 mm"), ("Gewicht", "5,5 kg"),
-         ("Luchtverplaatsing", "130 m³ per minuut op de hoogste stand"), ("Vermogen", "27 W laagste stand, 41 W hoogste stand"),
-         ("Rendement", "3,16 m³ per minuut per watt"),
+         ("Luchtverplaatsing", "130 m³ per minuut op de hoogste stand, opgave fabrikant bij 60 Hz"), ("Vermogen", "27 W laagste stand, 41 W hoogste stand"),
+         ("Rendement", "3,16 m³ per minuut per watt, opgave fabrikant bij 60 Hz"),
          ("Geluid, gemeten op 1 m", "Ongeveer 40 dB(A) laagste, 48 middelste, 50 dB(A) hoogste stand"), ("Geluid, opgave fabrikant", "35 dB(A) laagste, 47 dB(A) hoogste stand, zonder meetafstand"), ("Standen", "3 snelheden en een ronddraaiende luchtstroom"),
          ("Bediening", "Afstandsbediening inbegrepen, ook te bedienen op de unit"), ("Spanning", "220 tot 230 V, kabel met stekker"),
          ("Motor", "Kogellagers, 20.000 draaiuren of meer"), ("Schoep", "16 inch, achter een rooster"), ("Kast", "ABS, wit of zwart"),
@@ -87,7 +87,7 @@ SPECS = [("Rooster", "Vervangt één plaat van 60×60 cm"), ("Hoogte van de unit
 
 def specs_html():
     vast = lambda t: re.sub(r'(\d) (mm|kg|W|V|m³|m²|m|dB|cm|inch|unit)\b', lambda m: m.group(1) + '\u00a0' + m.group(2), t)
-    return '<dl class="specs">' + ''.join(f'<dt>{a}</dt><dd>{vast(b)}</dd>' for a, b in SPECS) + '</dl><p class="noot">Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant. Het geluid op 1 meter is gemeten door een onafhankelijk testlab.</p>'
+    return '<dl class="specs">' + ''.join(f'<dt>{a}</dt><dd>{vast(b)}</dd>' for a, b in SPECS) + '</dl><p class="noot">Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant. De luchtverplaatsing is opgegeven bij 60 Hz, op het Nederlandse net van 50 Hz kan die lager uitvallen. Het geluid op 1 meter is gemeten door een onafhankelijk testlab.</p>'
 
 
 def productinfo_206():
@@ -837,7 +837,7 @@ def scholen():
   <div class="rv d1"><p class="lead">Het RIVM adviseert basisscholen en kinderopvang om een ventilator te gebruiken in ruimtes die warmer worden dan 25 °C. Met een unit in het plafond staat die ventilator er al als de eerste warme week begint.</p><p class="soft">Bron: <a href="{F['rivm']}" target="_blank" rel="noopener" style="text-decoration:underline">RIVM, Binnen- en buitenmilieu voor basisscholen en kinderopvang</a>. Op dezelfde pagina staan ook de andere maatregelen, zoals zonwering op tijd omlaag en 's nachts ventileren.</p></div>
 </div></section>
 {eerlijk(['Ceilingflow laat de lucht in het lokaal circuleren. Hij voert geen buitenlucht aan, verlaagt CO2 niet en maakt de lucht ook niet kouder. Blijf dus ventileren en luchten.', 'Wat hij wel doet: op warme dagen een luchtstroom geven die verkoelend aanvoelt. En in het stookseizoen op de laagste stand de warme lucht onder het plafond mengen met de rest van het lokaal.'])}
-{stappen('Zo gaat het', [('Offerte aanvragen', 'Aantal lokalen en grootte in m². Antwoord binnen 1 werkdag.'), ('Levering', 'Wit of zwart, met btw-factuur voor de administratie.'), ('Plaatsen', 'Plaat eruit, unit erin, stekker erin. Ongeveer 5 minuten per unit met een stopcontact boven het plafond.')], links(('Ceilingflow voor kinderopvang', '/kinderopvang/'), ('Plafondventilator in de winter', '/winter/')))}
+{stappen('Zo gaat het', [('Offerte aanvragen', 'Aantal lokalen en grootte in m². Antwoord binnen 1 werkdag.'), ('Levering', 'Wit of zwart, met btw-factuur voor de administratie.'), ('Plaatsen', 'Plaat eruit, unit erin, stekker erin. Ongeveer 5 minuten per unit met een stopcontact boven het plafond.')], links(('Ceilingflow voor kinderopvang', '/kinderopvang/'), ('Plafondventilator in de winter', '/winter/'), ('Luchtreiniger H13 HEPA', '/luchtreiniger/')))}
 {offerte('Offerte voor je school', 'School', '/scholen/')}
 {faq_block(SCHOOL_FAQ)}
 </main>
@@ -893,7 +893,7 @@ def kinderopvang():
          'Deel van de ruimte betekent: luchtbeweging boven ongeveer de helft van de vloer, bijvoorbeeld de tafels of de speelhoek. Eén unit in een grote groepsruimte voel je vooral in de buurt van de unit zelf.', snel=('kinderopvang', 50, 3, 'Grootte per groep in m²', 'Aantal groepen'))}
 {kost('per-groep', 'Eén prijs, voor elke groep.', '€299 excl. btw per unit, afstandsbediening inbegrepen. Bestel je voor meerdere groepen tegelijk, dan betaal je maar één keer verzendkosten: Nederland €9,50, België €18,50.', 'Verkrijgbaar in wit en zwart. Wil je vooraf weten wanneer we leveren, bel dan +31 6 34 33 38 09. Meerdere locaties of plaatsen in een sluitingsweek? Zet het in je aanvraag.')}
 {eerlijk(['Ceilingflow ververst de lucht niet. Hij voert geen buitenlucht aan, verlaagt CO2 niet en maakt de lucht in de groepsruimte niet kouder. Ventileren en luchten blijven dus nodig.', 'Wat je wel merkt: luchtbeweging in een warme groepsruimte, zonder losse ventilator tussen de kinderen en zonder verbouwing.'])}
-{stappen('Zo gaat het', [('Offerte aanvragen', 'Aantal groepen, grootte in m² en locaties. Antwoord binnen 1 werkdag.'), ('Levering', 'Wit of zwart, met btw-factuur voor de administratie.'), ('Plaatsen', 'Na sluitingstijd. Ongeveer 5 minuten per unit met een stopcontact boven het plafond.')], links(('Ceilingflow voor scholen', '/scholen/'), ('Plafondventilator in de winter', '/winter/')))}
+{stappen('Zo gaat het', [('Offerte aanvragen', 'Aantal groepen, grootte in m² en locaties. Antwoord binnen 1 werkdag.'), ('Levering', 'Wit of zwart, met btw-factuur voor de administratie.'), ('Plaatsen', 'Na sluitingstijd. Ongeveer 5 minuten per unit met een stopcontact boven het plafond.')], links(('Ceilingflow voor scholen', '/scholen/'), ('Plafondventilator in de winter', '/winter/'), ('Luchtreiniger H13 HEPA', '/luchtreiniger/')))}
 {offerte('Offerte voor je kinderopvang', 'Kinderopvang', '/kinderopvang/')}
 {faq_block(KDV_FAQ)}
 </main>
@@ -1206,6 +1206,11 @@ def kop(kruimel, eyebrow, h1, lead, knoppen='', onder=''):
 '''
 
 
+def product_regel(plek):
+    """Wat het product is, met foto: voor wie via een link in een brief of mail binnenkomt."""
+    return f'<a class="prod-regel" href="/ventilator/" data-umami-event="naar-ventilator" data-umami-event-plek="{plek}"><img src="/img/wit-hoek.webp" width="96" height="72" alt="Ceilingflow plafondventilator in wit"><span><b>Ceilingflow plafondventilator 60×60</b>Vervangt één plaat in je systeemplafond en laat de lucht in de ruimte bewegen. €299 excl. btw per unit.</span></a>'
+
+
 def tekstblok(kopje, blokken, id_=''):
     d = ''.join(f'<h3>{a}</h3>{b}' if a else b for a, b in blokken)
     return f'<section class="sec2" style="padding-top:0"{f" id={chr(34)}{id_}{chr(34)}" if id_ else ""}><div class="wrap tekst"><h2 class="h2">{kopje}</h2><div>{d}</div></div></section>\n'
@@ -1231,7 +1236,7 @@ def rekenhulp():
     rijen = ''.join(f'<tr><td><b>{m} m²</b></td><td>{units(m)[0]}</td><td>{units(m)[1]}</td><td>{eur(F["prijs_ex"] * units(m)[0], 0)}</td></tr>' for m in (12, 20, 30, 40, 50, 60, 70, 100, 120))
     n4 = 4 * F['prijs_ex'] + 9.5; kwh4 = 4 * F['vermogen_hoog_w'] / 1000 * 8 * 60
     h = zak_head('Hoeveel plafondventilatoren heb je nodig? · Ceilingflow', 'Vul de maten van je ruimte in en zie direct hoeveel plafondventilatoren je nodig hebt voor je 60x60 systeemplafond, wat dat kost en wat airco kost.', '/rekenhulp/', 'Rekenhulp', REKEN_FAQ)
-    body = nav('/rekenhulp/') + '<main>\n' + kop('Rekenhulp', '', 'Hoeveel units heb je <em>nodig?</em>', 'Vul je ruimte in. Je ziet meteen het aantal en de prijs.', onder=f'''<div class="rk" id="aantal">
+    body = nav('/rekenhulp/') + '<main>\n' + kop('Rekenhulp', '', 'Hoeveel plafondventilatoren heb je <em>nodig?</em>', 'Voor een 60×60 systeemplafond. Vul je ruimte in en zie meteen het aantal en de prijs.', onder=product_regel('rekenhulp') + f'''<div class="rk" id="aantal">
     <form class="rk-in" action="/projectofferte/" method="get">
       <fieldset class="kiesblok"><div class="kies" role="group" aria-label="Hoe weet je de grootte?"><label><input type="radio" name="maat" value="lb" checked>Lengte en breedte</label><label><input type="radio" name="maat" value="m2">Aantal m²</label></div></fieldset>
       <div class="rk-2" data-lb><label>Lengte in meter<input type="number" name="lengte" value="8" min="1" max="100" step="any" inputmode="decimal"></label><label>Breedte in meter<input type="number" name="breedte" value="6.25" min="1" max="100" step="any" inputmode="decimal"></label></div>
@@ -1269,7 +1274,7 @@ def rekenhulp():
       <p class="soft">€0,27 is het afgeronde gemiddelde voor zakelijk verbruik van 20 tot 500 MWh per jaar in de eerste helft van 2026 (€0,269 volgens {uit(F["stroomprijs_bron"], "CBS StatLine")}). Vul gerust je eigen tarief in.</p>
     </form>
     <div class="rk-uit" aria-live="polite">
-      <p class="let" data-leeg hidden>Vul het aantal ruimtes en units per ruimte in.</p>
+      <p class="let" data-leeg hidden>Vul alle velden in. Een dag heeft hooguit 24 uur en een jaar hooguit 366 dagen.</p>
       <div data-goed style="display:grid;gap:18px">
         <div class="naast">
           <div><h3>Ceilingflow</h3><b data-koop>{eur(n4)}</b><span data-koopuitleg>4 units en één keer verzending, excl. btw</span><b data-stroom>{eur(kwh4 * .27)}</b><span data-stroomuitleg>stroom per jaar op de hoogste stand, {f"{kwh4:.1f}".replace(".", ",")} kWh</span></div>
@@ -1297,6 +1302,7 @@ PROJECT_FAQ = [
     ("Kunnen jullie per locatie apart leveren?", "Geef per locatie een plaats en een gewenste maand op. In de offerte lees je hoe we de levering verdelen en wat de verzending per adres kost."),
     ("Ik weet de maten nog niet. Kan ik toch een offerte vragen?", "Ja. Laat de maten open en vertel in het bericht om welke ruimtes het gaat. Een plattegrond of een foto van het plafond helpt, die stuur je als antwoord op onze mail."),
     ("We hebben meer dan twintig locaties. Hoe werkt dat?", "Vul dan alleen je contactgegevens in en mail je lijst in Excel naar nick@gnc-systems.com. We hebben per locatie de plaats, het aantal ruimtes en de grootte in m² nodig."),
+    ("Welke garantie krijgen we?", "Zet in het bericht dat je de garantievoorwaarden wilt ontvangen. Je krijgt ze dan bij de offerte, dus voordat je beslist. Koop je als particulier, dan heb je daarnaast altijd je wettelijke recht op een product dat goed werkt."),
     ("Zit ik ergens aan vast als ik dit verstuur?", "Nee. Je vraagt alleen een offerte aan. Pas als je die goedkeurt, is het een bestelling."),
     ("Kunnen we eerst op één locatie proberen?", "Dat raden we aan. Rust één lokaal, groepsruimte of kantoor uit en luister en voel zelf. Een eerste unit bestel je direct op ceilingflow.nl/ventilator/ voor €299 excl. btw."),
 ]
@@ -1316,13 +1322,13 @@ def projectofferte():
         <label>Gewenste maand<select data-v="maand"{nm("maand")}>{maand}</select></label></fieldset>'''
     opt = '<option value="">Maak een keuze</option>' + ''.join(f'<option>{l}</option>' for l in LOCATIES)
     h = zak_head('Projectofferte voor meerdere locaties · Ceilingflow', 'Offerte voor plafondventilatoren op meerdere locaties. Vul per locatie de ruimtes en m² in, zie direct het aantal units en het totaal. Staffel vanaf 25 units.', '/projectofferte/', 'Projectofferte', PROJECT_FAQ)
-    body = nav('/projectofferte/') + '<main>\n' + kop('Projectofferte', '', 'Eén offerte voor al je <em>locaties</em>.', 'Vul per locatie in hoeveel ruimtes je wilt uitrusten. Je ziet direct het aantal units en het totaal. Binnen 1 werkdag krijg je een offerte op naam van je organisatie.', onder=f'''<form class="pr" id="project" data-offerte data-klaar="projectofferte-klaar" action="{FORM}" method="POST">
+    body = nav('/projectofferte/') + '<main>\n' + kop('Projectofferte', '', 'Plafondventilatoren voor al je locaties in <em>één offerte</em>.', 'Vul per locatie in hoeveel ruimtes je wilt uitrusten. Je ziet direct het aantal units en het totaal. Binnen 1 werkdag krijg je een offerte op naam van je organisatie.', onder=product_regel('projectofferte') + f'''<form class="pr" id="project" data-offerte data-klaar="projectofferte-klaar" action="{FORM}" method="POST">
     <input type="hidden" name="formulier" value="Projectofferte via ceilingflow.nl">
     <input type="hidden" name="_subject" value="Projectofferte Ceilingflow">
     <input type="hidden" name="_next" value="{URL}/bedankt/">
     <input type="hidden" name="regels" value="">
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="soft" data-over hidden>Je berekening uit de rekenhulp staat al ingevuld. Geef de locatie een naam en voeg eventueel meer locaties toe.</p>
+    <p class="soft" data-over hidden>We hebben de aantallen al voor je ingevuld. Kloppen ze niet, pas ze dan aan. Geef de locatie een naam en voeg eventueel meer locaties toe.</p>
     <div class="pr-lijst" data-lijst>{rij(1)}{rij(2)}</div>
     <template>{rij()}</template>
     <p style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn ghost" type="button" data-bij>Locatie toevoegen</button><span class="soft" data-vol hidden>Meer dan 20 locaties? Mail je lijst naar <a href="mailto:{MAIL}">{MAIL}</a>.</span><span class="soft">Het aantal units per ruimte vullen we voor je in met 1 unit per 12 m². Je mag het aanpassen.</span></p>
@@ -1341,13 +1347,13 @@ def projectofferte():
         ('Eén prijs per unit', '<p>De prijs per unit is €299 excl. btw. Bij 25 units of meer staat de staffelprijs in de offerte. De verzendkosten staan er apart bij, net als een opbouwframe als je ruimtes met een vast plafond hebt.</p>'),
         ('Gegevens voor je administratie', '<p>De offerte en de btw-factuur komen op naam van je organisatie. Werk je met een inkoopnummer of een kostenplaats per locatie, zet dat dan in het bericht. Dan nemen we het over.</p>')]) + tekstblok('Goed om bij<br>de hand te <em>hebben</em>.', [
         ('', '<p>Met deze vijf gegevens klopt je offerte in één keer. Mist er iets, stuur hem dan toch op. We bellen of mailen je over de rest.</p><ul><li>Het aantal ruimtes per locatie en hoe groot ze ongeveer zijn. Handig: tel de plafondplaten, elke plaat is 0,6 meter.</li><li>De plafondhoogte. Het fabrikantadvies geldt voor 2,5 tot 2,8 meter. De unit moet hoger dan 2,3 meter hangen.</li><li>Of er boven het plafond een stopcontact zit. Ceilingflow heeft een kabel met stekker.</li><li>Of overal een systeemplafond van 60×60 cm hangt. Voor een vast plafond is er een opbouwframe.</li><li>Wanneer je wilt plaatsen, bijvoorbeeld in een vakantie of sluitingsweek.</li></ul>'),
-        ('Intern akkoord nodig?', f'<p>Het <a href="{PRODUCTBLAD}" data-umami-event="productblad-download" data-umami-event-plek="projectofferte">productblad</a> past op één A4 en heeft alle technische gegevens. Schrijf je een aanvraag of bestek, dan staat de tekst klaar op de pagina voor <a href="/installateur/#bestek">installateurs en inkoop</a>. Twijfelt iemand tussen dit en airco, stuur dan de pagina <a href="/airco-of-ventilator/">airco of ventilator</a> mee.</p>'),
+        ('Intern akkoord nodig?', f'<p>Het <a href="{PRODUCTBLAD}" data-umami-event="productblad-download" data-umami-event-plek="projectofferte">productblad</a> past op één A4 en heeft de belangrijkste technische gegevens. Schrijf je een aanvraag of bestek, dan staat de tekst klaar op de pagina voor <a href="/installateur/#bestek">installateurs en inkoop</a>. Twijfelt iemand tussen dit en airco, stuur dan de pagina <a href="/airco-of-ventilator/">airco of ventilator</a> mee.</p>'),
         ('Begin klein', '<p>Wil je eerst weten hoe het klinkt en voelt? Kies één locatie en één ruimte als proef. Op 1 meter afstand is ongeveer 40 dB(A) gemeten op de laagste stand en ongeveer 50 dB(A) op de hoogste. In een lokaal met kinderen valt dat anders op dan in een stille spreekkamer, dus zelf luisteren zegt meer dan een getal.</p>')]) + faq_block(PROJECT_FAQ) + '</main>\n' + footer() + rekenscript() + '</body>\n</html>\n'
     return h + body
 
 
 ZORG_FAQ = [
-    ("Mag een plafondventilator in een patiëntenkamer of behandelruimte?", "Overleg dat eerst met de afdeling infectiepreventie. Een ventilator verplaatst lucht en in ruimtes met kwetsbare patiënten of open wonden gelden vaak eigen regels. Voor wachtkamers, kantoren, teamkamers en huiskamers beslist je organisatie zelf. Is er een uitbraak op een afdeling, volg dan ook in de huiskamer het eigen beleid."),
+    ("Mag een plafondventilator in een patiëntenkamer of behandelruimte?", "Overleg dat eerst met de afdeling infectiepreventie. Een ventilator verplaatst lucht en in ruimtes met kwetsbare patiënten of open wonden gelden vaak eigen regels. Leg het ook voor wachtkamers en huiskamers voor aan wie bij jullie over infectiepreventie gaat. Kies de plek zo dat de luchtstroom niet van de ene persoon naar de andere gaat. Het <a href='https://www.rivm.nl/hygiene/ventilatie' target='_blank' rel='noopener'>RIVM</a> geeft dat advies ook voor thuis, als er gasten zijn. Volg bij een uitbraak altijd het eigen beleid."),
     ("Is hij stil genoeg voor de nacht?", "Niet voor iedereen. Op de laagste stand is ongeveer 40 dB(A) gemeten op 1 meter afstand. In een stille slaapkamer hoor je dat. We raden hem daarom vooral aan voor ruimtes die overdag worden gebruikt. Wil je hem toch in een slaapkamer, probeer dan eerst één unit."),
     ("Hoe maak je Ceilingflow schoon?", "Haal eerst de stroom eraf. De buitenkant neem je af met een droge of licht vochtige doek, zonder agressief schoonmaakmiddel. Volgens de fabrikant komt het voorpaneel los met vier schroeven op de hoeken en gaat de schoep eraf door de dop te draaien. Hij adviseert om dat elke zes maanden te doen."),
     ("Kan de zorg hem bedienen zonder afstandsbediening?", "Ja, er zit ook een bedieningspaneel op de unit zelf. Dat zit wel op plafondhoogte. In de praktijk is het handiger om de afstandsbediening op een vaste plek te hangen, bijvoorbeeld naast de deur of in het kantoor van de afdeling."),
@@ -1357,10 +1363,10 @@ ZORG_FAQ = [
 
 
 def zorg():
-    waar = [("Wachtkamer", "Mensen zitten er soms een half uur, vaak met hun jas aan. Eén of twee units boven de stoelen, buiten bereik van kinderen en zonder snoer in de looproute."),
+    waar = [("Wachtkamer", "Mensen zitten er soms een half uur, ook op warme dagen. Eén of twee units boven de stoelen, buiten bereik van kinderen en zonder snoer in de looproute."),
             ("Huiskamer", "Een staande ventilator is een obstakel voor rollators en rolstoelen. In het plafond staat hij niemand in de weg."),
             ("Dagbesteding", "Bij knutselen, koken en bewegen wordt het snel warm. De begeleider zet hem per activiteit een stand hoger of lager."),
-            ("Fysioruimte en oefenzaal", "Meer lucht tijdens het oefenen, zonder ventilator tussen de toestellen. Hang hem buiten het bereik van ballen en stokken."),
+            ("Fysioruimte en oefenzaal", "Meer luchtbeweging tijdens het oefenen, zonder ventilator tussen de toestellen. Kies een plek waar geen ballen of stokken het plafond raken."),
             ("Teamkamer en kantoor", "Overdracht, pauze en administratie op een warme dag. Eén unit is genoeg voor een kamer tot ongeveer 16 m²."),
             ("Balie en apotheek", "Wie achter de balie staat, kan niet even weglopen. Kies samen een plek waar je de luchtstroom voelt en papieren blijven liggen.")]
     h = zak_head('Plafondventilator voor zorg en praktijken · Ceilingflow', 'Plafondventilator voor wachtkamers, huiskamers en dagbesteding met een 60x60 systeemplafond. Niets op de vloer, €299 excl. btw. Met aantal en prijs per ruimte.', '/zorg/', 'Zorg', ZORG_FAQ)
@@ -1375,7 +1381,7 @@ def zorg():
 {hoeveel('Wachtkamer van 20 m²: 2 units.', 'Reken met 1 unit per 12 m² vloer. De tabel laat per ruimte het aantal en de prijs zien. Rolstoelen, bedden en tafels hoef je niet van de oppervlakte af te trekken.',
          [(12, 'spreekkamer'), (20, 'wachtkamer'), (40, 'huiskamer'), (70, 'dagbesteding of oefenzaal')],
          'Hangt er een vast plafond in plaats van een systeemplafond, dan komt er per unit een opbouwframe bij.', snel=('zorg', 20, 2))}
-{eerlijk(['In patiëntenkamers en behandelruimtes eerst overleggen met infectiepreventie. Een ventilator laat de lucht in de ruimte rondgaan en dat is niet overal gewenst.', 'Ceilingflow filtert niet, voert geen buitenlucht aan en verlaagt de temperatuur niet. Hij is ook geen medisch hulpmiddel. Wat bewoners en medewerkers merken is een luchtstroom, die op een warme dag verkoelend aanvoelt. Zonwering, drinken en een aangepast dagritme blijven nodig.'], 'Eerst <em>overleggen</em>, dan ophangen.')}
+{eerlijk(['In patiëntenkamers en behandelruimtes eerst overleggen met infectiepreventie. Een ventilator laat de lucht in de ruimte rondgaan en dat is niet overal gewenst. Neem ook wachtkamers en huiskamers mee in dat gesprek.', 'Ceilingflow filtert niet, voert geen buitenlucht aan en verlaagt de temperatuur niet. Hij is ook geen medisch hulpmiddel. Wat bewoners en medewerkers merken is een luchtstroom, die op een warme dag verkoelend aanvoelt. Zonwering, drinken en een aangepast dagritme blijven nodig.'], 'Eerst <em>overleggen</em>, dan ophangen.')}
 ''' + tekstblok('Plaatsen zonder<br><em>onrust</em> op de afdeling.', [
         ('Eerst kijken, dan bestellen', '<p>Loop met de technische dienst langs de ruimtes. Til per ruimte één plaat op en noteer drie dingen: is het raster 60×60 cm, zit er een stopcontact in de buurt en hoe hoog hangt het plafond. Hoger dan 2,3 meter is nodig, 2,5 tot 2,8 meter is ideaal.</p>'),
         ('Kort werk per ruimte', '<p>Met een stopcontact boven het plafond duurt het ongeveer 5 minuten per unit: groep uit, plaat eruit, unit erin, stekker erin. Er hoeft niet geboord te worden in een systeemplafond. Boven oude plafonds kan stof liggen, dus dek meubels af en plan het op een moment dat de ruimte leeg is.</p>'),
@@ -1389,7 +1395,7 @@ BESTEK_KOP = 'Plafondventilator voor systeemplafond 600 x 600 mm'
 BESTEK = [
     ("Omschrijving", "Leveren en aanbrengen van een ventilator die de plaats inneemt van één plafondplaat in een systeemplafond met rastermaat 600 x 600 mm, zonder luchtkanaal."),
     ("Functie", "De lucht in de ruimte laten circuleren. Het toestel voert geen buitenlucht toe, filtert niet en verlaagt de luchttemperatuur niet."),
-    ("Luchtverplaatsing", "130 m³/min op de hoogste stand (opgave fabrikant)."),
+    ("Luchtverplaatsing", "130 m³/min op de hoogste stand (opgave fabrikant bij 60 Hz)."),
     ("Opgenomen vermogen", "27 W op de laagste tot 41 W op de hoogste stand."),
     ("Voeding", "220 tot 230 V, aansluitkabel met stekker op een wandcontactdoos boven het plafond."),
     ("Geluidsdrukniveau", "Ongeveer 40 dB(A) op de laagste, 48 dB(A) op de middelste en 50 dB(A) op de hoogste stand, gemeten op 1 m afstand door een onafhankelijk testlaboratorium (ISO 7779)."),
@@ -1411,8 +1417,9 @@ def bestek_txt():
 INST_FAQ = [
     ("Welke stroomvoorziening is er nodig?", "Een stopcontact boven het plafond, 220 tot 230 V. De unit heeft een kabel met stekker en gebruikt 41 W op de hoogste stand. Vier units in één lokaal vragen samen dus 164 W."),
     ("Hoe zwaar wordt het plafond belast?", "Eén unit weegt 5,5 kg en hangt op de plek van één plaat van 0,36 m². Dat komt neer op ruim 15 kg per m² in dat ene rastervak. Of het raster dat draagt, verschilt per plafondsysteem. Vraag het na bij de leverancier en hang de unit zo nodig extra op."),
-    ("Hoeveel ruimte is er boven het plafond nodig?", "De unit is in totaal 166 mm hoog en steekt voor een deel onder het plafond uit. Is er 166 mm vrij boven het raster, plus ruimte voor de kabel en stekker, dan past hij altijd. Heb je minder, stuur ons dan de maat."),
-    ("Past hij in een raster van 62,5×62,5 cm of 60×120 cm?", "Ceilingflow is gemaakt voor een raster van 60×60 cm. Voor een andere rastermaat is eerst overleg nodig, stuur daarvoor een foto en de maat van één plaat mee."),
+    ("Hoeveel ruimte is er boven het plafond nodig?", "De unit is in totaal 166 mm hoog en steekt voor een deel onder het plafond uit. Houd ook ruimte vrij voor de kabel en stekker en om de unit in het raster te kantelen. Stuur ons bij weinig hoogte de maat, dan kijken we mee. Plaats bij twijfel eerst één unit."),
+    ("Past hij in een raster van 60×120 cm?", "Dat kan vaak. Je zaagt de plaat van 60×120 cm doormidden, de unit komt op de plek van de ene helft. Hij steunt dan aan drie kanten op het raster in plaats van vier. Laat de plafondleverancier bevestigen dat het raster dat draagt en hang de unit zo nodig extra op."),
+    ("Past hij in een raster van 62,5×62,5 cm?", "Niet zonder aanpassing. Ceilingflow is gemaakt voor een raster van 60×60 cm. Heb je een andere rastermaat, overleg dan eerst met ons en stuur een foto en de maat van één plaat mee."),
     ("Mag ik het merk in een bestek noemen?", "Bij openbare inkoop hoort achter een merknaam altijd \"of gelijkwaardig\". Dat staat al in de tekst op deze pagina."),
     ("Kunnen jullie documenten leveren voor een aanbesteding?", "Schrijf in je aanvraag welke documenten de opdrachtgever vraagt en voor welke datum. Dan laten we je weten wat we kunnen aanleveren."),
     ("Leveren jullie op het adres van het project?", "Geef per locatie het adres en de gewenste maand door in de projectofferte. In de offerte staan de levering en de verzendkosten per adres."),
@@ -1429,11 +1436,11 @@ def installateur():
         ("Ophanghoogte", "Hoger dan 2,3 m boven de vloer"), ("Aansluiting", "Kabel met stekker, 220 tot 230 V"), ("Vermogen", "27 W laag, 41 W hoog"), ("Vier units samen", "164 W op de hoogste stand"),
         ("Geluid op 1 meter", "Ongeveer 40, 48 en 50 dB(A)"), ("Omgeving", "Droge binnenruimtes"), ("Artikelnummers", "24-0009 wit, 24-0008 zwart"), ("Opbouwframe vast plafond", "24-0013 wit, 24-0113 zwart"))) + '</dl>'
     h = zak_head('Inbouwventilator systeemplafond 60x60: bestek · Ceilingflow', 'Maten, gewicht, aansluiting en bestektekst van de Ceilingflow inbouwventilator voor het 60x60 systeemplafond. Met productblad en projectofferte.', '/installateur/', 'Installateurs en inkoop', INST_FAQ)
-    body = nav('/installateur/') + '<main>\n' + kop('Installateurs en inkoop', 'Voor installateurs, plafondbedrijven en inkoop', 'Inbouwventilator voor het <em>60×60</em> systeemplafond.', 'Alle gegevens die je nodig hebt om hem te plannen, voor te schrijven en te plaatsen. De bestektekst kopieer je zo in je eigen document.',
+    body = nav('/installateur/') + '<main>\n' + kop('Installateurs en inkoop', 'Voor installateurs, plafondbedrijven en inkoop', 'Inbouwventilator voor het <em>60×60</em> systeemplafond.', 'Maten, gewicht, aansluiting en bestektekst bij elkaar. De bestektekst kopieer je zo in je eigen document.',
         f'<a class="btn acc" href="#bestek">Naar de bestektekst</a><a class="btn ghost" href="{PRODUCTBLAD}" data-umami-event="productblad-download" data-umami-event-plek="installateur-kop">Productblad (PDF)</a>') + f'''
 <section class="sec2" style="padding-top:clamp(50px,6vw,80px)"><div class="wrap kost" style="align-items:start">
   <div><h2 class="h2" style="font-size:clamp(34px,4.4vw,60px)">Maten en <em>aansluiting</em>.</h2><p class="lead" style="margin-top:18px">De rand ligt in het rooster, de ventilator steekt onder het plafond uit. Er komt geen luchtkanaal en geen buitenunit aan te pas.</p><p class="soft">Het geluid is gemeten door een onafhankelijk testlab. De belasting per m² is een berekening.</p><img src="/img/wit-hoek.webp" alt="Ceilingflow wit, schuin van onderen: de rand en het deel dat onder het plafond uitsteekt" loading="lazy" style="border-radius:28px;margin-top:26px;background:#fff;width:100%;aspect-ratio:16/9;object-fit:cover"></div>
-  <div>{maten}</div>
+  <div>{maten}<p class="soft" style="margin-top:18px">Mis je een gegeven voor je bestek? <a href="mailto:{MAIL}" style="text-decoration:underline">Mail ons</a> of bel <a href="tel:+31634333809" style="text-decoration:underline;white-space:nowrap">{PHONE}</a>.</p></div>
 </div></section>
 
 <section class="sec2" id="bestek" style="padding-top:0;scroll-margin-top:80px"><div class="wrap">
@@ -1456,21 +1463,19 @@ def installateur():
 
 VERG_FAQ = [
     ("Waarom staat er geen vergelijking van het geluid?", "Omdat merken het verschillend meten. De een geeft geluidsdruk op 1 meter, de ander geeft geluidsvermogen of noemt geen afstand. Die getallen kun je niet naast elkaar leggen. Van Ceilingflow kennen we de meting: ongeveer 40, 48 en 50 dB(A) op 1 meter voor de drie standen."),
-    ("Is Ceilingflow de goedkoopste?", "Nee. Zoek je de laagste prijs voor één kamer thuis, dan is een ander merk goedkoper. Ceilingflow kost €299 excl. btw. Daar krijg je meer luchtverplaatsing bij minder stroom voor, volgens de opgaven van de fabrikanten."),
+    ("Is Ceilingflow de goedkoopste?", "Nee. Zoek je de laagste prijs voor één kamer thuis, dan is een ander merk goedkoper. Ceilingflow kost €299 excl. btw. Daarvoor krijg je een unit met stekker en afstandsbediening. We rekenen het aantal per ruimte voor je uit en je hebt één Nederlandse contactpersoon."),
     ("Past elk ventilatorpaneel in mijn plafond?", "Nee. Let op de rastermaat. In Nederland is 60×60 cm gangbaar, in Duitsland kom je veel 62,5×62,5 cm tegen. Kijk ook naar de hoogte die het paneel boven het plafond nodig heeft, het gewicht en de aansluiting: een stekker of een klemblok."),
-    ("Is een ventilatorpaneel met led-lamp handiger?", "Alleen als je de verlichting toch wilt vervangen. Bestaande LED-panelen blijven bij Ceilingflow gewoon hangen. Gaat er bij een combinatie iets stuk, dan is meteen ook de lamp of de ventilator weg."),
+    ("Is een ventilatorpaneel met led-lamp handiger?", "Alleen als je de verlichting toch wilt vervangen. Bestaande LED-panelen blijven bij Ceilingflow gewoon hangen. Moet een combinatie worden gerepareerd, dan mis je mogelijk tijdelijk ook het licht."),
     ("Wanneer is een staande ventilator genoeg?", "Als je hem maar een paar dagen per jaar in één kleine kamer nodig hebt en er niemand langs hoeft. Voor een vaste plek in een lokaal, wachtkamer of kantoor is het plafond handiger."),
 ]
 
 
 def vergelijken():
-    m3w = lambda m3, w: f'{m3 / w:.1f}'.replace('.', ',')
     es_m3 = 2600 / 60  # 43,3 m³/min
     rijen = [
         ("Prijs incl. btw", "€361,79", "€178,70 in een Duitse webwinkel", "€81,84 in een Spaanse webwinkel"),
-        ("Luchtverplaatsing, hoogste stand", "130 m³ per minuut", "99 m³ per minuut", f"{rond(es_m3)} m³ per minuut (2.600 m³ per uur)"),
+        ("Luchtverplaatsing, eigen opgave", "130 m³ per minuut bij 60 Hz", "99 m³ per minuut bij 50 Hz", f"{rond(es_m3)} m³ per minuut (2.600 m³ per uur), zonder vermelding van de frequentie"),
         ("Vermogen", "27 tot 41 W", "39 tot 52 W", "50 tot 60 W"),
-        ("Lucht per watt, hoogste stand", f"{m3w(130, 41)} m³ per minuut", f"{m3w(99, 52)} m³ per minuut", f"{m3w(es_m3, 60)} m³ per minuut"),
         ("Standen", "3 en een ronddraaiende luchtstroom", "3 en een draaiend rooster", "3"),
         ("Gaat vanzelf uit", "Nee", "Ja, na 2, 4 of 6 uur", "Ja, na 2 tot 4 uur"),
     ]
@@ -1482,21 +1487,21 @@ def vergelijken():
         ("Airco", "Verlaagt de temperatuur echt", "Buitenunit, leidingen, koudemiddel, installateur en onderhoud nodig"),
         ("Mechanische ventilatie", "Voert buitenlucht aan en voert gebruikte lucht af", "Iets anders dan een ventilator. Ceilingflow vervangt dit niet"),
     ])
-    h = zak_head('Plafondventilatoren voor 60x60 systeemplafonds vergeleken', 'Drie ventilatorpanelen voor het 60x60 systeemplafond naast elkaar: prijs, luchtverplaatsing, stroomverbruik en aansluiting. Met bron en datum per product.', '/vergelijken/', 'Vergelijken', VERG_FAQ)
-    body = nav('/vergelijken/') + '<main>\n' + kop('Vergelijken', '', 'Drie plafondpanelen <em>naast elkaar</em>.', 'Er zijn goedkopere ventilatoren voor het 60×60 plafond dan die van ons. Hieronder zie je wat je krijgt voor je geld, met de gegevens die de verkopers zelf opgeven.', onder=tabel + f'''<div class="bronnen"><p>Bekeken op {BEKEKEN}. Prijzen inclusief de btw van het land van de webwinkel en zonder verzendkosten. Ze kunnen veranderd zijn. Paneel A: {uit(PANEEL_DE[0], "gegevensblad")} en {uit(PANEEL_DE[1], "prijs")}. Paneel B: {uit(PANEEL_ES, "productpagina")}. De lucht per watt hebben we zelf uitgerekend: luchtverplaatsing gedeeld door vermogen.</p></div>''') + tekstblok('Wat je aan deze<br>cijfers <em>hebt</em>.', [
-        ('Voor één kamer thuis', '<p>Dan is de rekensom kort: paneel B kost minder dan een kwart van Ceilingflow. Heb je een kleine ruimte en gebruik je hem een paar weken per jaar, dan is dat een logische keuze.</p>'),
-        ('Voor een lokaal of kantoor', f'<p>Dan telt hoeveel lucht je per plafondvak verplaatst. Voor 130 m³ per minuut heb je volgens de opgaven drie stuks van paneel B nodig: drie plafondvakken, drie aansluitingen en samen 180 W in plaats van 41 W. Bij 1.000 draaiuren per jaar op de hoogste stand scheelt dat 139 kWh, ongeveer {eur(139 * F["stroomprijs_ex"], 0)} aan stroom.</p><p>Paneel A verplaatst ongeveer driekwart van wat Ceilingflow verplaatst en gebruikt op de hoogste stand 11 W meer. Volgens het gegevensblad heeft het een korte kabel die je op een klemblok aansluit. Ceilingflow heeft een kabel met stekker.</p>'),
+    h = zak_head('Plafondventilatoren voor 60x60 systeemplafonds vergeleken', 'Drie ventilatorpanelen voor het 60x60 systeemplafond naast elkaar: prijs, luchtverplaatsing, vermogen en functies. Met bron en datum per product.', '/vergelijken/', 'Vergelijken', VERG_FAQ)
+    body = nav('/vergelijken/') + '<main>\n' + kop('Vergelijken', '', 'Drie ventilatorpanelen voor 60×60 <em>vergeleken</em>.', 'Alle drie vervangen ze één plaat in een systeemplafond. Er zijn goedkopere dan die van ons. Hieronder zie je wat je krijgt voor je geld, met de gegevens die de verkopers zelf opgeven.', onder=tabel + f'''<div class="bronnen"><p>Bekeken op {BEKEKEN}. Prijzen inclusief de btw van het land van de webwinkel en zonder verzendkosten. Ze kunnen veranderd zijn. Paneel A: {uit(PANEEL_DE[0], "gegevensblad")} en {uit(PANEEL_DE[1], "prijs")}. Paneel B: {uit(PANEEL_ES, "productpagina")}. </p><p>De luchtopbrengst en het vermogen van Ceilingflow zijn opgaven van de fabrikant bij 60 Hz. Op het Nederlandse net van 50 Hz kan de luchtopbrengst lager uitvallen en het vermogen iets afwijken. De waarden in deze tabel zijn niet volgens één meetmethode bepaald, dus gebruik ze als eerste indruk.</p></div>''') + tekstblok('Wat je aan deze<br>cijfers <em>hebt</em>.', [
+        ('Voor één kamer thuis', '<p>Dan is de rekensom kort: paneel B kostte in die webwinkel minder dan een kwart van Ceilingflow. Heb je een kleine ruimte en gebruik je hem een paar weken per jaar, dan is dat een logische keuze.</p>'),
+        ('Voor een lokaal of kantoor', '<p>Kijk dan niet alleen naar de prijs per stuk, maar ook naar het aantal stuks dat je nodig hebt. Paneel B geeft een kleinere luchtverplaatsing op dan de andere twee. Vraag daarom bij elk paneel hoeveel stuks de leverancier voor jouw ruimte adviseert. Bij Ceilingflow is dat 1 unit per 12 m², dus 4 units in een lokaal van 50 m². Zo vergelijk je het totaal.</p><p>Let ook op de aansluiting. Paneel A heeft volgens het gegevensblad een korte kabel die je op een klemblok aansluit. Ceilingflow heeft een kabel met stekker.</p>'),
         ('Voor meerdere locaties', '<p>Dan gaat het ook om het werk eromheen. Wie rekent de aantallen per ruimte uit, wie levert op welk adres en wie neemt de telefoon op als er iets is? Bij Ceilingflow is dat één Nederlandse contactpersoon, met een offerte en factuur op naam van je organisatie.</p>'),
-        ('Waar een ander paneel beter in is', '<p>Beide andere panelen gaan vanzelf uit na een aantal uren. Dat kan Ceilingflow niet, dus iemand moet hem aan het einde van de dag uitzetten. Vind je dat belangrijk, neem het dan mee in je keuze.</p>')]) + f'''
+        ('Waar een ander paneel beter in is', '<p>Beide andere panelen gaan vanzelf uit na een aantal uren. Dat kan Ceilingflow niet, dus iemand moet hem aan het einde van de dag uitzetten.</p><p>Paneel B is met 3,1 kg lichter dan de 5,5 kg van Ceilingflow en de verkoper geeft 3 jaar garantie. Bij paneel A zit een frame voor een grotere rastermaat. Ceilingflow is alleen voor 60×60 cm gemaakt.</p>')]) + f'''
 <section class="sec2" style="padding-top:0"><div class="wrap">
   <h2 class="h2" style="font-size:clamp(34px,4.4vw,60px)">En andere <em>oplossingen?</em></h2>
-  <p class="lead" style="margin-top:18px">Een plafondpaneel is niet voor elke ruimte de beste keuze. Dit zijn de alternatieven, met hun sterke en zwakke kant.</p>
+  <p class="lead" style="margin-top:18px">Een ventilatorpaneel is niet voor elke ruimte de beste keuze. Dit zijn de alternatieven, met hun sterke en zwakke kant.</p>
   {soort}
   <p class="soft" style="margin-top:18px;max-width:52em">Twijfel je vooral tussen een ventilator en airco? Dat verschil staat uitgebreid op <a href="/airco-of-ventilator/">airco of ventilator</a>, met de prijzen erbij.</p>
 </div></section>
 ''' + tekstblok('Hier let je op<br>bij het <em>kiezen</em>.', [
-        ('Lucht en vermogen samen', '<p>Een hoog vermogen zegt niet dat een ventilator veel lucht verplaatst. Deel de luchtverplaatsing door het aantal watt. Hoe hoger de uitkomst, hoe zuiniger het paneel. Reken wel eerst om: 60 m³ per uur is 1 m³ per minuut.</p>'),
-        ('Rastermaat en gewicht', '<p>Meet één plaat op voordat je bestelt. Vraag na wat het plafond per vak mag dragen. Ceilingflow weegt 5,5 kg.</p>'),
+        ('Lucht en vermogen samen', '<p>Een hoog vermogen zegt niet dat een ventilator veel lucht verplaatst. Deel de luchtverplaatsing door het aantal watt. Hoe hoger de uitkomst, hoe zuiniger het paneel. Reken wel eerst om: 60 m³ per uur is 1 m³ per minuut. Vraag ook bij welke netfrequentie is gemeten, in Nederland is dat 50 Hz. Voor Ceilingflow hebben we alleen de opgave bij 60 Hz. Daarom rekenen we op deze pagina geen verschil in stroomkosten voor.</p>'),
+        ('Rastermaat en gewicht', '<p>Meet één plaat op voordat je bestelt. Vraag na wat het plafond per vak mag dragen. Ceilingflow weegt 5,5 kg, paneel B 3,1 kg.</p>'),
         ('Geluid', '<p>Vraag altijd naar de afstand waarop is gemeten. Zonder afstand zegt een getal in dB weinig. Bestel bij twijfel één stuk en luister zelf in de ruimte waar hij komt.</p>'),
         ('Leverancier', '<p>Controleer of je een btw-factuur krijgt, wie je belt bij een storing en of je over twee jaar hetzelfde model kunt bijbestellen. Vraag dat laatste ook gerust aan ons.</p>')]) + f'<section class="sec2" style="padding-top:0"><div class="wrap"><h2 class="h2" style="font-size:clamp(34px,4.4vw,60px)">Reken het uit voor <em>jouw</em> ruimte.</h2>{snelreken("vergelijken", 50, 1)}</div></section>' + faq_block(VERG_FAQ) + '</main>\n' + footer() + '</body>\n</html>\n'
     return h + body
@@ -1523,7 +1528,7 @@ def airco():
         ("Onderhoud", "Stof verwijderen met de stroom eraf", "Regelmatig onderhoud door een vakbedrijf, vaak jaarlijks"),
     ]
     h = zak_head('Airco of ventilator voor een systeemplafond? · Ceilingflow', 'Airco in het systeemplafond of een plafondventilator? Wat ze wel en niet doen, prijzen met bron, vergunning, onderhoud en wanneer je toch voor airco kiest.', '/airco-of-ventilator/', 'Airco of ventilator', AIRCO_FAQ)
-    body = nav('/airco-of-ventilator/') + '<main>\n' + kop('Airco of ventilator', '', 'Airco in je systeemplafond of een <em>ventilator?</em>', 'Kort antwoord: moet de temperatuur omlaag, neem dan airco. Wil je dat een warme ruimte prettiger aanvoelt zonder buitenunit en verbouwing, dan is een plafondventilator genoeg.',
+    body = nav('/airco-of-ventilator/') + '<main>\n' + kop('Airco of ventilator', '', 'Airco in je systeemplafond of een <em>ventilator?</em>', 'Kort antwoord: moet de temperatuur omlaag, neem dan airco. Wil je dat een warme ruimte prettiger aanvoelt zonder buitenunit en verbouwing, dan is een plafondventilator vaak een goede keuze.',
         '<a class="btn acc" href="/rekenhulp/#airco" data-umami-event="naar-rekenhulp" data-umami-event-plek="airco-kop">Reken de kosten uit</a><a class="btn ghost" href="#toch-airco">Wanneer toch airco?</a>', naast_tabel(["Verschil", "Ceilingflow", "Airco"], rijen) + f'''<div class="bronnen"><p>Prijzen voor airco: vanafprijzen voor scholen van {uit(AIRCO_BRON, "Aircoprofs")}. Stroom: {uit(MC_BRON, "Milieu Centraal")}. Allebei bekeken op {BEKEKEN}. Prijs van Ceilingflow zonder €9,50 verzending per bestelling.</p></div>''') + tekstblok('Wat een ventilator<br><em>niet</em> doet.', [
         ('Hij haalt geen warmte weg', '<p>Airco pompt warmte uit de ruimte naar buiten. Een ventilator doet dat niet. De lucht blijft even warm, maar beweegt. Dat helpt om zweet te laten verdampen, zo legt de ' + uit(F['ggd'], 'GGD') + ' uit. Daardoor voelt dezelfde 27 graden anders.</p>'),
         ('Hij werkt alleen voor mensen', '<p>Een serverruimte, medicijnvoorraad of lege vergaderzaal heeft niets aan een ventilator. Daar gaat het om de temperatuur zelf.</p>'),
@@ -1559,7 +1564,7 @@ def llms(pages):
 
 {specs}
 
-Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant. Het geluid op 1 meter is gemeten door een onafhankelijk testlab.
+Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant. De luchtverplaatsing is opgegeven bij 60 Hz, op het Nederlandse net van 50 Hz kan die lager uitvallen. Het geluid op 1 meter is gemeten door een onafhankelijk testlab.
 
 ## Wat hij wel en niet doet
 

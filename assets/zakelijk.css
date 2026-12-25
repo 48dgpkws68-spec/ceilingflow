@@ -117,3 +117,10 @@
 .tekst p+p{margin-top:12px}
 .tekst ul{padding-left:1.15em;display:grid;gap:8px;margin-top:10px}
 .bronnen{margin-top:26px;font-size:14px;color:var(--soft);max-width:60em;line-height:1.55}
+
+/* productregel boven rekenhulp en projectofferte */
+.prod-regel{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;max-width:620px;margin-top:22px;text-decoration:none;color:inherit;font-size:15px;line-height:1.4}
+.prod-regel img{width:88px;height:66px;object-fit:cover;border-radius:14px;background:#fff}
+.prod-regel b{display:block;font-size:16px;letter-spacing:-.01em}
+.prod-regel span{color:var(--soft)}.prod-regel b{color:var(--ink)}
+.prod-regel:hover b{text-decoration:underline}

@@ -227,22 +227,23 @@ const CEILINGFLOW = {
 
 /* ---------- rekenen: overal dezelfde regel als units() in build.py ---------- */
 (function () {
-  const C = CF.C, KWH = .041, STAFFEL = 25;
+  const C = CF.C, KWH = .041, STAFFEL = 25, MAX_M2 = 5000, MAX_RUIMTES = 999;
   const getal = v => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) ? n : 0; };
   const units = m2 => Math.max(1, Math.ceil(m2 / 12 - .35));
   const heel = n => Math.round(n).toLocaleString('nl-NL');
   const woord = (n, een, meer) => heel(n) + ' ' + (n === 1 ? een : meer);
-  const link = (ruimtes, m2, per) => '/projectofferte/?ruimtes=' + ruimtes + '&m2=' + m2 + '&units=' + per;
+  const link = (ruimtes, m2, per, deel) => '/projectofferte/?ruimtes=' + ruimtes + '&m2=' + m2 + '&units=' + per + (deel ? '&deel=1' : '');
   const meet = (naam, el) => { let al; return () => { if (al) return; al = 1; try { umami.track(naam, el ? {plek: el} : undefined); } catch (e) {} }; };
-  Object.assign(CF, {getal, units, heel, woord, link, meet, KWH, STAFFEL});
+  Object.assign(CF, {getal, units, heel, woord, link, meet, KWH, STAFFEL, MAX_M2, MAX_RUIMTES});
 
   /* korte rekenhulp: grootte en aantal ruimtes, meteen units en prijs */
   document.querySelectorAll('[data-snel]').forEach(s => {
     const m = s.querySelector('[name=m2]'), r = s.querySelector('[name=ruimtes]'), uit = s.querySelector('[data-uit]'), sub = s.querySelector('[data-sub]'), a = s.querySelector('[data-mee]');
     const tel = meet('rekenhulp-snel', s.dataset.snel);
     const reken = () => {
-      const m2 = Math.min(5000, getal(m.value)), n = Math.min(999, Math.floor(getal(r.value)));
+      const m2 = getal(m.value), n = Math.floor(getal(r.value));
       if (!(m2 > 0 && n > 0)) { uit.textContent = 'Vul je maten in'; sub.textContent = 'Dan zie je hier het aantal units en de prijs.'; a.href = '/projectofferte/'; return; }
+      if (m2 > MAX_M2 || n > MAX_RUIMTES) { uit.textContent = 'We rekenen graag met je mee'; sub.textContent = 'Voor zo\'n groot project maken we de berekening samen met jou. Vraag een offerte aan of bel ons.'; a.href = '/projectofferte/'; return; }
       const per = units(m2), t = per * n;
       uit.textContent = woord(t, 'unit', 'units') + ' · €' + heel(t * C.PRICE_EX);
       sub.textContent = (n > 1 ? per + ' per ruimte. ' : '') + 'Prijs excl. btw en verzendkosten.' + (t >= STAFFEL ? ' Vanaf 25 units krijg je in de offerte een staffelprijs.' : '');

@@ -16,9 +16,9 @@
 - Rooster: Vervangt één plaat van 60×60 cm
 - Hoogte van de unit: 166 mm
 - Gewicht: 5,5 kg
-- Luchtverplaatsing: 130 m³ per minuut op de hoogste stand
+- Luchtverplaatsing: 130 m³ per minuut op de hoogste stand, opgave fabrikant bij 60 Hz
 - Vermogen: 27 W laagste stand, 41 W hoogste stand
-- Rendement: 3,16 m³ per minuut per watt
+- Rendement: 3,16 m³ per minuut per watt, opgave fabrikant bij 60 Hz
 - Geluid, gemeten op 1 m: Ongeveer 40 dB(A) laagste, 48 middelste, 50 dB(A) hoogste stand
 - Geluid, opgave fabrikant: 35 dB(A) laagste, 47 dB(A) hoogste stand, zonder meetafstand
 - Standen: 3 snelheden en een ronddraaiende luchtstroom
@@ -33,7 +33,7 @@
 - Vast plafond: Met opbouwframe: wit 24-0013, zwart 24-0113
 - Artikelnummer: 24-0009 (wit), 24-0008 (zwart)
 
-Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant. Het geluid op 1 meter is gemeten door een onafhankelijk testlab.
+Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant. De luchtverplaatsing is opgegeven bij 60 Hz, op het Nederlandse net van 50 Hz kan die lager uitvallen. Het geluid op 1 meter is gemeten door een onafhankelijk testlab.
 
 ## Wat hij wel en niet doet
 
@@ -68,7 +68,7 @@ Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven va
 - [Projectofferte voor meerdere locaties · Ceilingflow](https://ceilingflow.nl/projectofferte/): Offerte voor plafondventilatoren op meerdere locaties. Vul per locatie de ruimtes en m² in, zie direct het aantal units en het totaal. Staffel vanaf 25 units.
 - [Plafondventilator voor zorg en praktijken · Ceilingflow](https://ceilingflow.nl/zorg/): Plafondventilator voor wachtkamers, huiskamers en dagbesteding met een 60x60 systeemplafond. Niets op de vloer, €299 excl. btw. Met aantal en prijs per ruimte.
 - [Inbouwventilator systeemplafond 60x60: bestek · Ceilingflow](https://ceilingflow.nl/installateur/): Maten, gewicht, aansluiting en bestektekst van de Ceilingflow inbouwventilator voor het 60x60 systeemplafond. Met productblad en projectofferte.
-- [Plafondventilatoren voor 60x60 systeemplafonds vergeleken](https://ceilingflow.nl/vergelijken/): Drie ventilatorpanelen voor het 60x60 systeemplafond naast elkaar: prijs, luchtverplaatsing, stroomverbruik en aansluiting. Met bron en datum per product.
+- [Plafondventilatoren voor 60x60 systeemplafonds vergeleken](https://ceilingflow.nl/vergelijken/): Drie ventilatorpanelen voor het 60x60 systeemplafond naast elkaar: prijs, luchtverplaatsing, vermogen en functies. Met bron en datum per product.
 - [Airco of ventilator voor een systeemplafond? · Ceilingflow](https://ceilingflow.nl/airco-of-ventilator/): Airco in het systeemplafond of een plafondventilator? Wat ze wel en niet doen, prijzen met bron, vergunning, onderhoud en wanneer je toch voor airco kiest.
 - [Contact en offerte · Ceilingflow](https://ceilingflow.nl/contact/): Contact met Ceilingflow: bel +31 6 34 33 38 09, mail nick@gnc-systems.com of vraag een offerte aan voor meerdere ruimtes. Antwoord binnen 1 werkdag.
 - [Privacyverklaring · Ceilingflow](https://ceilingflow.nl/privacy/): Welke gegevens Ceilingflow.nl verwerkt bij het offerteformulier en bij bestellen, welke diensten we gebruiken en welke rechten je hebt. Geen trackingcookies.

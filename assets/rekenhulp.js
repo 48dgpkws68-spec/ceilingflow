@@ -1,6 +1,6 @@
 /* Rekenhulp (aantal, kosten naast airco), projectofferte en bestektekst. Draait na shop.js en gebruikt dezelfde rekenregel. */
 (function () {
-  const {getal, units, heel, woord, link, meet, KWH, STAFFEL, eur} = CF, EX = CF.C.PRICE_EX;
+  const {getal, units, heel, woord, link, meet, KWH, STAFFEL, MAX_M2, MAX_RUIMTES, eur} = CF, EX = CF.C.PRICE_EX;
   const q = new URLSearchParams(location.search);
   const zet = (el, t) => { el.textContent = t; };
   const nl = (n, d) => n.toLocaleString('nl-NL', {maximumFractionDigits: d == null ? 1 : d});
@@ -37,10 +37,14 @@
     const reken = () => {
       const opM2 = v('maat').value === 'm2', deel = v('zone').value === 'deel';
       d('lb').hidden = opM2; d('m2').hidden = !opM2;
-      const l = getal(v('lengte').value), b = getal(v('breedte').value), h = getal(v('hoogte').value), r = Math.min(999, Math.floor(getal(v('ruimtes').value)));
-      const m2 = Math.min(5000, Math.round((opM2 ? getal(v('m2').value) : l * b) * 10) / 10);
-      const goed = m2 > 0 && h > 0 && r > 0, laag = goed && h <= 2.3, kan = goed && !laag;
+      const l = getal(v('lengte').value), b = getal(v('breedte').value), h = getal(v('hoogte').value), r = Math.floor(getal(v('ruimtes').value));
+      const m2 = Math.round((opM2 ? getal(v('m2').value) : l > 0 && b > 0 ? l * b : 0) * 10) / 10;
+      const goed = m2 > 0 && h > 0 && r > 0, laag = goed && h <= 2.3, groot = goed && !laag && (m2 > MAX_M2 || r > MAX_RUIMTES), kan = goed && !laag && !groot;
       d('kan').hidden = !kan; d('niet').hidden = kan;
+      if (groot) {
+        d('niet').innerHTML = 'Voor zo\'n groot project rekenen we graag met je mee. Vraag een <a href="/projectofferte/">projectofferte</a> aan of bel <a href="tel:+31634333809">+31 6 34 33 38 09</a>.';
+        return;
+      }
       if (!kan) {
         zet(d('niet'), laag ? 'Ceilingflow moet hoger dan 2,3 meter boven de vloer hangen. Bij dit plafond past hij dus niet. Heb je ook ruimtes met een hoger plafond? Vul die maten in.' : 'Vul de maten van je ruimte, de plafondhoogte en het aantal ruimtes in.');
         return;
@@ -55,7 +59,7 @@
       const L = opM2 ? Math.sqrt(m2 * 1.4) : l, B = m2 / L, kort = Math.min(L, B), lang = Math.max(L, B), toon = per <= 60 && kort >= .6 && lang / kort < 8;
       d('plan').hidden = !toon;
       if (toon) { d('tek').innerHTML = tekening(lang, kort, per, deel); zet(d('schaal'), (opM2 ? `Voorbeeld van een ruimte van ${nl(m2)} m²` : `Jouw ruimte van ${nl(lang, 2)} bij ${nl(kort, 2)} meter`) + ', elk vakje is een plafondplaat van 60×60 cm. De plek kies je zelf, tussen de lampen en roosters.'); }
-      d('mee').href = link(r, m2, per);
+      d('mee').href = link(r, m2, per, deel);
       d('deel').dataset.url = 'https://ceilingflow.nl/rekenhulp/?' + new URLSearchParams({...(opM2 ? {m2} : {lengte: l, breedte: b}), hoogte: h, ruimtes: r, ...(deel ? {deel: 1} : {})});
       if (naarAirco) naarAirco(r, per);
     };
@@ -71,8 +75,8 @@
     const f = K.querySelector('form'), v = n => f.elements[n], d = n => K.querySelector('[data-' + n + ']'), tel = meet('rekenhulp-airco');
     const aangeraakt = new Set();
     const reken = () => {
-      const r = Math.floor(getal(v('ruimtes').value)), per = Math.floor(getal(v('units').value)), uren = Math.min(24, getal(v('uren').value)), dagen = Math.min(366, getal(v('dagen').value)), tarief = getal(v('tarief').value);
-      const goed = r > 0 && per > 0;
+      const r = Math.floor(getal(v('ruimtes').value)), per = Math.floor(getal(v('units').value)), uren = getal(v('uren').value), dagen = getal(v('dagen').value), tarief = getal(v('tarief').value);
+      const goed = r > 0 && per > 0 && uren > 0 && uren <= 24 && dagen > 0 && dagen <= 366 && v('tarief').value.trim() !== '' && tarief >= 0;
       d('goed').hidden = !goed; d('leeg').hidden = goed;
       if (!goed) return;
       const n = r * per, koop = n * EX + 9.5, kwh = n * KWH * uren * dagen, rest = [0, 1800, 3600, 4500][r % 4], vanaf = Math.floor(r / 4) * 4500 + rest;
@@ -101,14 +105,15 @@
     const reken = () => {
       const rijen = [...lijst.children]; let tot = 0; const tekst = [];
       rijen.forEach((rij, i) => {
-        const r = Math.min(999, Math.floor(getal(veld(rij, 'ruimtes').value))), m2 = Math.min(5000, getal(veld(rij, 'm2').value)), u = veld(rij, 'units');
-        if (!u.dataset.zelf) u.value = m2 > 0 ? units(m2) : '';
-        const per = Math.min(999, Math.floor(getal(u.value))), n = r * per; tot += n;
+        const r = Math.max(0, Math.floor(getal(veld(rij, 'ruimtes').value))), m2 = Math.max(0, getal(veld(rij, 'm2').value)), u = veld(rij, 'units');
+        const groot = m2 > MAX_M2 || r > MAX_RUIMTES, deel = !!rij.dataset.deel;
+        if (!u.dataset.zelf) u.value = m2 > 0 && !groot ? units(deel ? m2 / 2 : m2) : '';
+        const per = groot ? 0 : Math.max(0, Math.floor(getal(u.value))), n = r * per; tot += n;
         zet(rij.querySelector('[data-nr]'), 'Locatie ' + (i + 1));
-        zet(rij.querySelector('[data-som]'), n ? `${woord(n, 'unit', 'units')} · €${heel(n * EX)}` : 'nog geen maten');
+        zet(rij.querySelector('[data-som]'), n ? `${woord(n, 'unit', 'units')} · €${heel(n * EX)}${deel ? ' · voor een deel van de ruimte' : ''}` : groot ? 'we rekenen met je mee' : 'nog geen maten');
         rij.querySelector('[data-weg]').hidden = rijen.length === 1;
         const kort = k => veld(rij, k).value.trim();
-        tekst.push(`${i + 1}. ${kort('naam') || 'Locatie ' + (i + 1)}${kort('plaats') ? ', ' + kort('plaats') : ''}: ${n ? `${woord(r, 'ruimte', 'ruimtes')}${m2 > 0 ? ' van ' + nl(m2) + ' m²' : ''}, ${per} per ruimte, samen ${n}` : r ? woord(r, 'ruimte', 'ruimtes') + ', maten volgen' : 'maten volgen'}, ${veld(rij, 'maand').value.toLowerCase()}`);
+        tekst.push(`${i + 1}. ${kort('naam') || 'Locatie ' + (i + 1)}${kort('plaats') ? ', ' + kort('plaats') : ''}: ${n ? `${woord(r, 'ruimte', 'ruimtes')}${m2 > 0 ? ' van ' + nl(m2) + ' m²' : ''}, ${per} per ruimte${deel ? ' voor een deel van de ruimte' : ''}, samen ${n}` : groot ? `${woord(r, 'ruimte', 'ruimtes')} van ${nl(m2)} m², aantal units volgt` : r ? woord(r, 'ruimte', 'ruimtes') + ', maten volgen' : 'maten volgen'}, ${veld(rij, 'maand').value.toLowerCase()}`);
       });
       const loc = woord(rijen.length, 'locatie', 'locaties'), naam = tot ? `Projectofferte: ${woord(tot, 'unit', 'units')}, ${loc}` : `Projectofferte: ${loc}, maten volgen`;
       zet(d('units'), heel(tot)); zet(d('unitswoord'), `${tot === 1 ? 'unit' : 'units'} voor ${loc}`); zet(d('bedrag'), '€' + heel(tot * EX));
@@ -117,7 +122,12 @@
       P.elements.regels.value = tekst.join('\n') + (tot ? `\nSamen ${woord(tot, 'unit', 'units')}, €${heel(tot * EX)} excl. btw zonder staffel en verzending` : '');
       d('bij').hidden = rijen.length >= MAX; d('vol').hidden = rijen.length < MAX;
     };
-    P.addEventListener('input', e => { if (e.target.dataset.v === 'units') e.target.dataset.zelf = e.target.value ? 1 : ''; reken(); });
+    P.addEventListener('input', e => { const w = e.target.dataset.v, rij = e.target.closest('.pr-rij');
+      if (w === 'units') { e.target.dataset.zelf = e.target.value ? 'getypt' : ''; delete rij.dataset.deel; }
+      /* een aantal uit de link hoort bij de grootte uit de link: andere grootte, opnieuw rekenen */
+      if (w === 'm2' && veld(rij, 'units').dataset.zelf === 'link') veld(rij, 'units').dataset.zelf = '';
+      reken();
+    });
     P.addEventListener('click', e => {
       const weg = e.target.closest('[data-weg]');
       if (weg) { weg.closest('.pr-rij').remove(); reken(); lijst.lastElementChild.querySelector('input').focus(); }
@@ -126,8 +136,10 @@
     const eerste = lijst.children[0];
     if (getal(q.get('ruimtes')) > 0) veld(eerste, 'ruimtes').value = Math.floor(getal(q.get('ruimtes')));
     if (getal(q.get('m2')) > 0) veld(eerste, 'm2').value = getal(q.get('m2'));
-    if (getal(q.get('units')) > 0) { veld(eerste, 'units').value = Math.floor(getal(q.get('units'))); veld(eerste, 'units').dataset.zelf = 1; }
-    if (q.get('m2')) d('over').hidden = false;
+    if (q.get('deel') === '1') eerste.dataset.deel = 1;
+    const uL = Math.floor(getal(q.get('units'))), mL = getal(q.get('m2'));
+    if (uL > 0 && !(mL > 0 && uL === units(eerste.dataset.deel ? mL / 2 : mL))) { veld(eerste, 'units').value = uL; veld(eerste, 'units').dataset.zelf = 'link'; }
+    if (mL > 0) d('over').hidden = false;
     reken();
   }
 

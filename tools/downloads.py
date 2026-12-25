@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Maakt de downloads opnieuw uit dezelfde gegevens als de site: productblad (PDF, 1 A4) en bestektekst (.txt en .docx).
 Draaien na een wijziging van data/feiten.json, SPECS of BESTEK in build.py: python3 tools/downloads.py"""
-import base64, pathlib, subprocess, sys, tempfile
+import base64, datetime, pathlib, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import build as b
@@ -18,7 +18,8 @@ def bestek():
     from docx.shared import Pt, Cm
     (UIT / 'ceilingflow-bestektekst.txt').write_text(b.bestek_txt())
     d = Document()
-    d.core_properties.author = 'Ceilingflow'; d.core_properties.title = b.BESTEK_KOP
+    nu = datetime.datetime(2026, 12, 25, 9, 0)
+    cp = d.core_properties; cp.author = cp.last_modified_by = 'Ceilingflow'; cp.title = b.BESTEK_KOP; cp.comments = ''; cp.created = cp.modified = nu
     s = d.styles['Normal']; s.font.name = 'Arial'; s.font.size = Pt(10.5); s.paragraph_format.space_after = Pt(4)
     d.sections[0].left_margin = d.sections[0].right_margin = Cm(2.2)
     p = d.add_paragraph(); r = p.add_run(b.BESTEK_KOP); r.bold = True; r.font.size = Pt(14)
@@ -49,7 +50,7 @@ def productblad():
 <div class="top"><div class="logo">{b.LOGO}<span>Ceiling<i>flow</i></span></div><p>Productblad · {PRIJSPEIL}</p></div>
 <div class="kop"><div><h1>Plafondventilator voor het 60×60 systeemplafond</h1><p>Vervangt één plafondplaat en laat de lucht in de ruimte bewegen. De vloer blijft vrij en er is geen luchtkanaal of buitenunit nodig.</p></div><img src="{img('wit-hoek')}" alt=""></div>
 <div class="vier"><div><b>130 m³</b><span>lucht per minuut, hoogste stand</span></div><div><b>27 tot 41 W</b><span>laagste en hoogste stand</span></div><div><b>5,5 kg</b><span>gewicht per unit</span></div><div><b>€299</b><span>excl. btw per unit, prijspeil {PRIJSPEIL}</span></div></div>
-<div class="twee"><div><h2>Technische gegevens</h2><table>{specs}</table><p class="noot">Luchtverplaatsing, rendement en draaiuren zijn opgaven van de fabrikant. Het geluid is op 1 meter afstand gemeten door een onafhankelijk testlab. De fabrikant geeft zelf 35 dB(A) laag en 47 dB(A) hoog op, zonder meetafstand.</p></div>
+<div class="twee"><div><h2>Technische gegevens</h2><table>{specs}</table><p class="noot">Luchtverplaatsing, rendement en draaiuren zijn opgaven van de fabrikant. Op het Nederlandse net van 50 Hz kan de luchtverplaatsing lager uitvallen. Het geluid is op 1 meter afstand gemeten door een onafhankelijk testlab. De fabrikant geeft zelf 35 dB(A) laag en 47 dB(A) hoog op, zonder meetafstand.</p></div>
 <div><h2>Aantal per ruimte</h2><table class="aantal"><tr><th>Ruimte</th><th>Hele ruimte</th><th>De helft ervan</th></tr>{aantal}</table><p class="noot">Fabrikantadvies: 1 unit per 12 m² bij een plafond van 2,5 tot 2,8 meter. Afgerond op hele units.</p>
 <div class="blok"><h2>Bestellen</h2><table><tr><th>24-0009</th><td>Ceilingflow wit</td></tr><tr><th>24-0008</th><td>Ceilingflow zwart</td></tr><tr><th>24-0013</th><td>Opbouwframe wit</td></tr><tr><th>24-0113</th><td>Opbouwframe zwart</td></tr></table><p class="noot">Afstandsbediening inbegrepen. Het opbouwframe is voor een vast plafond. Vanaf 25 units een staffelprijs in de offerte.</p></div>
 <div class="blok"><h2>Goed om te weten</h2><p>Ceilingflow voert geen buitenlucht aan, filtert niet en verlaagt de luchttemperatuur niet. Vraag de plafondleverancier of extra ophanging nodig is.</p></div></div></div>
