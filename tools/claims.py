@@ -7,6 +7,7 @@ import html, json, pathlib, re, sys
 VERBODEN = [
     (r'IP ?44', 'IP44 is niet bewezen'),
     (r'[Tt]imer', 'de afstandsbediening heeft geen timer'),
+    (r'Pegasus Depot|direct te bestellen', 'winkelnaam niet nodig, voorraad niet bevestigd'),
     (r'[Oo]nder (de )?35', '35 dB(A) is de laagste stand, dus niet "onder 35"'),
     (r'(<|&lt;) ?35', '35 dB(A) is de laagste stand'),
     (r'[Ff]luisterstil|[Gg]eruisloos', 'niet bewezen'),
@@ -46,6 +47,9 @@ def controleer(root):
         for patroon, uitleg in VERBODEN:
             for m in re.finditer(patroon, t):
                 fouten.append(f'{naam}: "{t[max(0, m.start() - 35):m.end() + 35]}" ({uitleg})')
+        for m in re.finditer(r'\b(35|47) dB\(A\)', t):  # de opgave zonder meetafstand mag alleen als opgave van de fabrikant
+            if 'fabrikant' not in t[max(0, m.start() - 75):m.start()]:
+                fouten.append(f'{naam}: "{t[max(0, m.start() - 35):m.end() + 20]}" (gebruik de labmeting: 40 en 50 dB(A) op 1 meter)')
         for m in re.finditer(r'CO2', t):
             if not re.search(r'\b(niet|geen|nodig)\b', t[max(0, m.start() - 90):m.end() + 60], re.I) and '?' not in t[m.start():m.end() + 8]:
                 fouten.append(f'{naam}: CO2 zonder ontkenning: "{t[max(0, m.start() - 60):m.end() + 40]}"')

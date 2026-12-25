@@ -6,7 +6,7 @@ const CEILINGFLOW = {
   PRICE_EX: 299,
   PRICE_INC: 361.79,
   FORM_EIGEN: 'https://formulier.1v1battles.com/sn/ceilingflow', // eigen ontvanger: bewaart, stuurt push en mail
-  FORM_RESERVE: 'https://formsubmit.co/nick@gnc-systems.com',    // alleen als de eigen ontvanger niet antwoordt
+  FORM_RESERVE: 'https://formsubmit.co/ajax/nick@gnc-systems.com', // als de eigen ontvanger niet "ontvangen" teruggeeft
   NEXT: 'https://ceilingflow.nl/bedankt/'
 };
 
@@ -66,47 +66,60 @@ const CEILINGFLOW = {
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
   /* ---------- formulier ---------- */
-  /* Eerst naar de eigen ontvanger. Geeft die geen duidelijk "ontvangen" terug, dan gaat dezelfde aanvraag via FormSubmit. */
-  function reserve(f) {
-    f.action = C.FORM_RESERVE;
-    f.insertAdjacentHTML('afterbegin', `<input type="hidden" name="_autoresponse" value="Bedankt voor je offerteaanvraag bij Ceilingflow. Je krijgt binnen 1 werkdag antwoord met het aantal units per ruimte en de prijs. Ter oriëntatie: een unit kost 299 euro excl. btw (361,79 euro incl. btw) en de fabrikant adviseert 1 unit per 12 m². Heb je een plattegrond bij de hand? Beantwoord dan deze mail of bel +31 6 34 33 38 09. Met vriendelijke groet, Ceilingflow · https://ceilingflow.nl"><input type="hidden" name="_subject" value="Offerteaanvraag Ceilingflow"><input type="hidden" name="_template" value="table">`);
-    HTMLFormElement.prototype.submit.call(f);
+  /* Eerst de eigen ontvanger, dan FormSubmit. Alleen bij een duidelijk "ontvangen" volgt de bedanktpagina.
+     Lukt geen van beide, dan ziet de bezoeker dat en staat de aanvraag klaar als e-mail. */
+  const AUTO = 'Bedankt voor je offerteaanvraag bij Ceilingflow. Je krijgt binnen 1 werkdag antwoord met de aantallen per ruimte en de prijs. Heb je een plattegrond bij de hand? Beantwoord dan deze mail of bel +31 6 34 33 38 09. Met vriendelijke groet, Ceilingflow · https://ceilingflow.nl';
+  async function post(url, body) {
+    const st = new AbortController(), t = setTimeout(() => st.abort(), 12000);
+    try {
+      const res = await fetch(url, {method: 'POST', headers: {Accept: 'application/json'}, body, signal: st.signal});
+      const j = await res.json();
+      return res.ok && String(j.success) === 'true';
+    } catch (x) { return false; } finally { clearTimeout(t); }
   }
   document.querySelectorAll('form[data-offerte]').forEach(f => {
+    const el = n => f.querySelector('[name=' + n + ']');
     f.addEventListener('submit', async e => {
       e.preventDefault();
-      const b = f.querySelector('[type=submit]');
+      const b = f.querySelector('[type=submit]'), fout = f.querySelector('[data-fout]');
       if (b.disabled) return;
-      b.disabled = true; b.textContent = 'Bezig met versturen';
-      const st = new AbortController(), t = setTimeout(() => st.abort(), 12000);
-      try {
-        const res = await fetch(C.FORM_EIGEN, {method: 'POST', headers: {Accept: 'application/json'}, body: new URLSearchParams(new FormData(f)), signal: st.signal});
-        const j = await res.json();
-        if (res.ok && j.success === 'true') { location.href = C.NEXT; return; }
-      } catch (x) {} finally { clearTimeout(t); }
-      reserve(f);
+      b.disabled = true; b.textContent = 'Bezig met versturen'; fout.hidden = true;
+      const d = new URLSearchParams(new FormData(f));
+      let ok = await post(C.FORM_EIGEN, d);
+      if (!ok) {
+        const d2 = new URLSearchParams(d); d2.set('_template', 'table'); d2.set('_autoresponse', AUTO);
+        ok = await post(C.FORM_RESERVE, d2);
+      }
+      if (ok) { location.href = C.NEXT; return; }
+      const tekst = [...d].filter(([k, v]) => v && k[0] !== '_').map(([k, v]) => k.replace(/_/g, ' ') + ': ' + v).join('\n');
+      fout.innerHTML = 'Versturen lukte niet. <a href="mailto:nick@gnc-systems.com?subject=' + encodeURIComponent('Offerteaanvraag Ceilingflow') + '&body=' + encodeURIComponent(tekst) + '">Stuur je aanvraag als e-mail</a>, alles staat al ingevuld. Bellen kan ook: <a href="tel:+31634333809">+31 6 34 33 38 09</a>.';
+      fout.hidden = false; b.disabled = false; b.textContent = 'Opnieuw proberen';
     });
     /* advies: 1 unit per 12 m² (fabrikant). Vult het aantal units in zolang de bezoeker dat zelf niet deed. */
-    const el = n => f.querySelector('[name=' + n + ']'), adv = f.querySelector('[data-advies]'), a = el('aantal');
+    const adv = f.querySelector('[data-advies]'), a = el('aantal'), pr = el('product');
     if (!adv) return;
     a.addEventListener('input', () => a.dataset.touched = a.value ? 1 : '');
     const reken = () => {
-      const r = parseInt(el('ruimtes').value), m = parseInt(el('m2_per_ruimte').value);
-      adv.hidden = !(r > 0 && m > 0);
+      const r = parseInt(el('ruimtes').value), m = parseFloat(el('m2_per_ruimte').value), lr = pr.value === 'Luchtreiniger';
+      el('kleur').disabled = lr; f.querySelector('[data-kleurveld]').hidden = lr;
+      adv.hidden = lr || !(r > 0 && m > 0);
       if (adv.hidden) { if (!a.dataset.touched) a.value = ''; return; }
-      const per = Math.max(1, Math.round(m / 12)), n = per * r;
-      adv.textContent = `Fabrikantadvies: ${per} ${per === 1 ? 'unit' : 'units'} per ruimte, samen ${n} ${n === 1 ? 'unit' : 'units'}.` + (n < 25 ? ` Dat is €${(n * C.PRICE_EX).toLocaleString('nl-NL')} excl. btw, zonder verzending.` : ' Vanaf 25 units rekenen we met een staffelprijs.');
+      const per = Math.max(1, Math.ceil(m / 12 - .35)), n = per * r;
+      adv.textContent = `Advies bij 1 unit per 12 m²: ${per} ${per === 1 ? 'plafondventilator' : 'plafondventilatoren'} per ruimte, samen ${n} ${n === 1 ? 'unit' : 'units'}.` + (n < 25 ? ` Dat is €${(n * C.PRICE_EX).toLocaleString('nl-NL')} excl. btw, zonder verzending.` : ' Vanaf 25 units rekenen we met een staffelprijs.');
       if (!a.dataset.touched) a.value = n;
     };
-    ['ruimtes', 'm2_per_ruimte'].forEach(n => el(n).addEventListener('input', reken));
+    ['ruimtes', 'm2_per_ruimte', 'product'].forEach(n => el(n).addEventListener('input', reken));
+    reken();
   });
   addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('form[data-offerte] [type=submit]').forEach(b => { b.disabled = false; b.textContent = 'Offerte aanvragen'; }); });
+  document.addEventListener('click', e => { const x = e.target.closest('[data-locatie]'); if (x) document.querySelectorAll('form[data-offerte] select[name=locatie]').forEach(l => l.value = x.dataset.locatie); });
   /* plakbalk weg zolang het formulier in beeld is */
   const off = document.getElementById('offerte');
   if (off) new IntersectionObserver(([e]) => root.classList.toggle('bij-offerte', e.isIntersecting), {rootMargin: '0px 0px -20% 0px'}).observe(off);
   function toOfferte(k, q) {
     const f = document.querySelector('form[data-offerte]');
     if (!f) { location.href = BASE + '?kleur=' + k + '&aantal=' + q + '#offerte'; return; }
+    const p = f.querySelector('select[name=product]'); if (p.value === 'Luchtreiniger') { p.value = 'Plafondventilator'; p.dispatchEvent(new Event('input')); }
     const s = f.querySelector('select[name=kleur]'); if (s) { s.value = byK[k].n; s.dataset.touched = 1; }
     const a = f.querySelector('[name=aantal]'); if (a && q) { a.value = q; a.dataset.touched = 1; }
     f.closest('section').scrollIntoView({behavior: 'smooth'});
@@ -167,7 +180,7 @@ const CEILINGFLOW = {
       <div class="cfc-f">
         <div class="cfc-row"><span>Subtotaal excl. btw</span><span id="cfcEx">€0</span></div>
         <div class="cfc-row t"><span>Incl. btw</span><span id="cfcInc">€0</span></div>
-        <div class="cfc-s">Verzending per bestelling: Nederland €9,50, België €18,50. Je ziet de kosten in de kassa voordat je betaalt.</div>
+        <div class="cfc-s">Verzending per bestelling: Nederland €9,50, België €18,50. Je ziet de kosten in de kassa voordat je betaalt. Je rekent af in de Shopify-kassa van onze eigen webwinkel, daar staat een andere winkelnaam.</div>
         <a class="cfc-go" id="cfcGo" href="#">Veilig afrekenen</a>
       </div>
     </aside>`);

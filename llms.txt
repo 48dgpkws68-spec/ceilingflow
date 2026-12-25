@@ -19,7 +19,8 @@
 - Luchtverplaatsing: 130 m³ per minuut op de hoogste stand
 - Vermogen: 27 W laagste stand, 41 W hoogste stand
 - Rendement: 3,16 m³ per minuut per watt
-- Geluid: 35 dB(A) laagste stand, 47 dB(A) hoogste stand
+- Geluid, gemeten op 1 m: Ongeveer 40 dB(A) laagste, 48 middelste, 50 dB(A) hoogste stand
+- Geluid, opgave fabrikant: 35 dB(A) laagste, 47 dB(A) hoogste stand, zonder meetafstand
 - Standen: 3 snelheden en een ronddraaiende luchtstroom
 - Bediening: Afstandsbediening inbegrepen, ook te bedienen op de unit
 - Spanning: 220 tot 230 V, kabel met stekker
@@ -32,7 +33,7 @@
 - Vast plafond: Met opbouwframe: wit 24-0013, zwart 24-0113
 - Artikelnummer: 24-0009 (wit), 24-0008 (zwart)
 
-Luchtverplaatsing, rendement, geluid, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant.
+Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant. Het geluid op 1 meter is gemeten door een onafhankelijk testlab.
 
 ## Wat hij wel en niet doet
 
@@ -53,9 +54,9 @@ Luchtverplaatsing, rendement, geluid, draaiuren en het aantal per ruimte zijn op
 
 ## Pagina's
 
-- [Plafondventilator voor 60x60 systeemplafond · Ceilingflow](https://ceilingflow.nl/): Plafondventilator die één plaat van je 60x60 systeemplafond vervangt. Vanaf 35 dB(A), 27 tot 41 W, wit of zwart, €299 excl. btw. Voor school, opvang en kantoor.
-- [Ceilingflow plafondventilator 60×60 · €299 excl. btw](https://ceilingflow.nl/ventilator/): Plafondventilator voor het 60x60 systeemplafond. €299 excl. btw (€361,79 incl.), wit of zwart, drie standen vanaf 35 dB(A), 41 W, met afstandsbediening.
-- [Plafondventilator voor klaslokalen en scholen · Ceilingflow](https://ceilingflow.nl/scholen/): Plafondventilator voor het 60x60 systeemplafond in klaslokalen. 35 dB(A) op de laagste stand, niets op de vloer, €299 excl. btw. Met aantal en prijs per lokaal.
+- [Plafondventilator voor 60x60 systeemplafond · Ceilingflow](https://ceilingflow.nl/): Plafondventilator die één plaat van je 60x60 systeemplafond vervangt. 130 m³ lucht per minuut, 27 tot 41 W, wit of zwart, €299 excl. btw.
+- [Ceilingflow plafondventilator 60×60 · €299 excl. btw](https://ceilingflow.nl/ventilator/): Plafondventilator voor het 60x60 systeemplafond. €299 excl. btw (€361,79 incl.), wit of zwart, 130 m³ lucht per minuut, met afstandsbediening.
+- [Plafondventilator voor klaslokalen en scholen · Ceilingflow](https://ceilingflow.nl/scholen/): Plafondventilator voor het 60x60 systeemplafond in klaslokalen. Niets op de vloer, drie standen, €299 excl. btw per unit. Met aantal en prijs per lokaal.
 - [Plafondventilator voor de kinderopvang · Ceilingflow](https://ceilingflow.nl/kinderopvang/): Plafondventilator voor groepsruimtes met een 60x60 systeemplafond. Buiten bereik van kinderen, niets op de vloer, €299 excl. btw. Met aantal en prijs per groep.
 - [Plafondventilator voor kantoor en spreekkamer · Ceilingflow](https://ceilingflow.nl/kantoor/): Plafondventilator voor 60x60 systeemplafonds in kantoren en praktijken. Geen ventilator op het bureau, 9 cent stroom per werkdag, €299 excl. btw per unit.
 - [Plafondventilator in de winter · warmte omlaag · Ceilingflow](https://ceilingflow.nl/winter/): Warme lucht blijft onder het plafond hangen. Een plafondventilator op de laagste stand mengt die met de rest van de ruimte. Voor 60x60 plafonds, €299 excl. btw.
