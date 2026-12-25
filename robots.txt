@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /bedankt/
+Disallow: /en/thank-you/
+Disallow: /fr/merci/
 
 Sitemap: https://ceilingflow.nl/sitemap.xml

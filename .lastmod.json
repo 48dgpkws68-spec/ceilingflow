@@ -1,62 +1,122 @@
 {
 "/": {
-"h": "3bc4eb6adc8c79a89a10c5c765f18f14702a2d08",
+"h": "a38b80c3a95822570276084e375740f26e51f0c3",
 "d": "2026-12-25"
 },
 "/ventilator/": {
-"h": "7216f6bc7313506c6a78171594bf4084e0ca42f8",
+"h": "321f1646f281a0d0bc9418475f3378d3aae8f2e5",
 "d": "2026-12-25"
 },
 "/scholen/": {
-"h": "1270525a545c18b000cde5d70a1e10ce62a531cb",
+"h": "843a6930c2f4c16305681ea26734475631a62496",
 "d": "2026-12-25"
 },
 "/kinderopvang/": {
-"h": "4139784b6a175f791596467cb26627191bfb772e",
+"h": "bc43e3df60eb258765aa9fbc45eef48d5e72040a",
 "d": "2026-12-25"
 },
 "/kantoor/": {
-"h": "e6d58fd7b6765db7fac348ca41580412d6012d0d",
+"h": "3f7ad067377f8e559788d908958503b2a7d366eb",
 "d": "2026-12-25"
 },
 "/winter/": {
-"h": "fc47d5e21a63111e74aa4694e9bf51e6ebcda2d3",
+"h": "2a6e9b40dfc78cc906fcd4b17ecd184ddb40aaa6",
 "d": "2026-12-25"
 },
 "/luchtreiniger/": {
-"h": "98dffc7a76d7204e1a7285913661ca29fd993349",
+"h": "0c869e3eb6c254975d9a7bcfdef284274b68c363",
 "d": "2026-12-25"
 },
 "/rekenhulp/": {
-"h": "8e119f16cf132942bd4c86d02e4d046e04de6cce",
+"h": "e793848b9e7326f22c31cc8bec9d002bccc9879b",
 "d": "2026-12-25"
 },
 "/projectofferte/": {
-"h": "23e6db66f40ba4d25fd31a20568a2102e18caad1",
+"h": "34c21d18e21802f739d741e2eefb8802aed88dc7",
 "d": "2026-12-25"
 },
 "/zorg/": {
-"h": "8443a2fb4568bd8b5905e8b3bf9ea8bbc243f6a7",
+"h": "3c0b4832ebb1ad7111c3e97e88c5c4eb67a01e14",
 "d": "2026-12-25"
 },
 "/installateur/": {
-"h": "dd6029205ea1a607dc5080aa233af56ddc0847c9",
+"h": "8917655754019313bd66f5804f952a23fe8b6244",
 "d": "2026-12-25"
 },
 "/vergelijken/": {
-"h": "4ee7dfdf35f613746dd9a833f5c10b49fcb7fc4b",
+"h": "4ef0deb62a83a556e15d524dc373d662a3b1dbd1",
 "d": "2026-12-25"
 },
 "/airco-of-ventilator/": {
-"h": "f66483dd9ae7129e946ab33b2a2e3c96fcf9b8a4",
+"h": "ecf5b89b0ca461fd285f46fef7fcd6e94312525f",
 "d": "2026-12-25"
 },
 "/contact/": {
-"h": "eaa2745211f0aba85005ce7883ea94d47c0ad42c",
+"h": "9a88ae297db5e64ba89902cfebc79385d9d179d7",
 "d": "2026-12-25"
 },
 "/privacy/": {
-"h": "a82b72c275ec53d625b461bb6ebe54274f986e7e",
+"h": "2366afb37ae98e18a671654e90dcc7e2c9ba3216",
+"d": "2026-12-25"
+},
+"/dealers/": {
+"h": "a8382d604ca9472c8159ad44d2369b91f70a70fb",
+"d": "2026-12-25"
+},
+"/en/": {
+"h": "30f1fa1ceed7dee312271957f00e025814322123",
+"d": "2026-12-25"
+},
+"/en/schools/": {
+"h": "fbde565310ec91e44f37ab6331fc83869f0cafd6",
+"d": "2026-12-25"
+},
+"/en/calculator/": {
+"h": "b645547f01aafa9fcef515360ac2747d1edb27a1",
+"d": "2026-12-25"
+},
+"/en/specification/": {
+"h": "1a170e470a621bc5975cae1d836948aefd1a16fa",
+"d": "2026-12-25"
+},
+"/en/dealers/": {
+"h": "ebb2d291d1e5d54767f1465b7676c62c412fd4db",
+"d": "2026-12-25"
+},
+"/en/quote/": {
+"h": "1c3f400da3c4b7a84d7ccd5d574295224046b509",
+"d": "2026-12-25"
+},
+"/en/privacy/": {
+"h": "e5573b3091c54591f5685bb7a5a2f213c6244801",
+"d": "2026-12-25"
+},
+"/fr/": {
+"h": "62d4c0fc91321f863e83e8f29e9ec58267c932f1",
+"d": "2026-12-25"
+},
+"/fr/ecoles-creches/": {
+"h": "408833b4f3b2e6bf0b384fccc1c5f06329bb3d62",
+"d": "2026-12-25"
+},
+"/fr/calculateur/": {
+"h": "8a25fa119c5f6a21a05a889921debed816141db9",
+"d": "2026-12-25"
+},
+"/fr/cctp/": {
+"h": "2daaf0b2f5287fed5f2f5964c99a92fecc2dac10",
+"d": "2026-12-25"
+},
+"/fr/distributeurs/": {
+"h": "8664a2069eb4623e2e41417d0707a32fc4ebe8b9",
+"d": "2026-12-25"
+},
+"/fr/devis/": {
+"h": "abced7a73375da29d4192f7bffc006a14b63fbad",
+"d": "2026-12-25"
+},
+"/fr/confidentialite/": {
+"h": "2f218f21b7561442ddc4e34d35f414e584cb395c",
 "d": "2026-12-25"
 }
 }

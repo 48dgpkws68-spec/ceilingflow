@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Bouwt de statische Ceilingflow-site. Productcijfers komen uit data/feiten.json, tools/claims.py keurt de uitvoer."""
 import json, pathlib, hashlib, math, re, sys
+import intl
 from datetime import date
 
 ROOT = pathlib.Path(__file__).parent
@@ -120,18 +121,19 @@ def crumb_ld(name, path):
         {"@type": "ListItem", "position": 1, "name": "Home", "item": URL + "/"}, {"@type": "ListItem", "position": 2, "name": name, "item": URL + path}]})
 
 
-def head(title, desc, path, extra=''):
+def head(title, desc, path, extra='', lang='nl'):
+    alt = intl.hreflang(path)
     return f'''<!doctype html>
-<html lang="nl" data-kleur="wit">
+<html lang="{lang}" data-kleur="wit">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{URL}{path}">
-<meta property="og:type" content="website">
+{alt + chr(10) if alt else ""}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Ceilingflow">
-<meta property="og:locale" content="nl_NL">
+<meta property="og:locale" content="{intl.LOCALE[lang]}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{URL}{path}">
@@ -151,14 +153,14 @@ def head(title, desc, path, extra=''):
 
 # Eén lijst voor het menu op mobiel en desktop: (tekst, adres, ook in de balk op desktop)
 MENU = [("Ventilator", "/ventilator/", True), ("Rekenhulp", "/rekenhulp/", True), ("Scholen", "/scholen/", True), ("Kinderopvang", "/kinderopvang/", True), ("Kantoor", "/kantoor/", True), ("Zorg", "/zorg/", True),
-        ("Installateurs en bestek", "/installateur/", False), ("Projectofferte", "/projectofferte/", True), ("Luchtreinigers", "/luchtreiniger/", False), ("In de winter", "/winter/", False), ("Veelgestelde vragen", "/#faq", False), ("Contact", "/contact/", True)]
+        ("Installateurs en bestek", "/installateur/", False), ("Dealer worden", "/dealers/", False), ("Projectofferte", "/projectofferte/", True), ("Luchtreinigers", "/luchtreiniger/", False), ("In de winter", "/winter/", False), ("Veelgestelde vragen", "/#faq", False), ("Contact", "/contact/", True)]
 
 
 def nav(pad='/'):
     cur = lambda u: ' aria-current="page"' if u == pad else ''
     balk = ''.join(f'<a href="{u}"{cur(u)}>{t}</a>' for t, u, d in MENU if d)
     lijst = ''.join(f'<li><a href="{u}"{cur(u)}>{t}</a></li>' for t, u, d in MENU)
-    return f'''<div class="topbar">€299 excl. btw · staffel vanaf 25 units</div>
+    return f'''<div class="topbar"><span>€299 excl. btw · staffel vanaf 25 units</span>{intl.taalkeuze(pad, "nl")}</div>
 <nav class="main" aria-label="Hoofdmenu"><div class="wrap">
   <a class="logo" href="/" aria-label="Ceilingflow home">{LOGO}<span>Ceiling<i>flow</i></span></a>
   <div class="navl">{balk}</div>
@@ -168,7 +170,7 @@ def nav(pad='/'):
     <button class="menubtn" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
 </div>
-<div class="menu" id="menu" hidden><div class="wrap"><ul>{lijst}</ul><p><a href="tel:+31634333809">Bel {PHONE}</a></p></div></div></nav>
+<div class="menu" id="menu" hidden><div class="wrap">{intl.taalkeuze(pad, "nl")}<ul>{lijst}</ul><p><a href="tel:+31634333809">Bel {PHONE}</a></p></div></div></nav>
 '''
 
 
@@ -230,7 +232,7 @@ def footer():
   <div><a class="logo" href="/" style="color:var(--ink)">{LOGO}<span>Ceiling<i>flow</i></span></a><p style="margin-top:14px;max-width:26em">Plafondventilator voor 60×60 systeemplafonds. Voor kantoren, scholen, kinderopvang en zorginstellingen.</p></div>
   <div><h4>Product</h4><ul><li><a href="/ventilator/">Ceilingflow plafondventilator 60×60</a></li><li><a href="/ventilator/#specs">Specificaties</a></li><li><a href="/#installatie">Plaatsen in drie stappen</a></li><li><a href="/winter/">Plafondventilator in de winter</a></li><li><a href="/luchtreiniger/">Luchtreiniger H13 HEPA</a></li></ul></div>
   <div><h4>Voor wie</h4><ul><li><a href="/scholen/">Scholen</a></li><li><a href="/kinderopvang/">Kinderopvang</a></li><li><a href="/kantoor/">Kantoren en praktijken</a></li><li><a href="/zorg/">Zorg</a></li></ul></div>
-  <div><h4>Zakelijk</h4><ul><li><a href="/rekenhulp/">Rekenhulp: aantal en prijs</a></li><li><a href="/projectofferte/">Projectofferte</a></li><li><a href="/installateur/">Installateurs en bestektekst</a></li><li><a href="{PRODUCTBLAD}" data-umami-event="productblad-download" data-umami-event-plek="voettekst">Productblad (PDF)</a></li><li><a href="/vergelijken/">Plafondventilatoren vergeleken</a></li><li><a href="/airco-of-ventilator/">Airco of ventilator</a></li></ul></div>
+  <div><h4>Zakelijk</h4><ul><li><a href="/rekenhulp/">Rekenhulp: aantal en prijs</a></li><li><a href="/projectofferte/">Projectofferte</a></li><li><a href="/installateur/">Installateurs en bestektekst</a></li><li><a href="/dealers/">Dealer worden</a></li><li><a href="{PRODUCTBLAD}" data-umami-event="productblad-download" data-umami-event-plek="voettekst">Productblad (PDF)</a></li><li><a href="/vergelijken/">Plafondventilatoren vergeleken</a></li><li><a href="/airco-of-ventilator/">Airco of ventilator</a></li></ul></div>
   <div><h4>Contact</h4><ul><li><a href="/contact/">Contact</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li><li><a href="tel:+31634333809">{PHONE}</a></li><li><a href="/privacy/">Privacyverklaring</a></li></ul></div>
   <div class="big" aria-hidden="true">Ceilingflow</div>
   <p style="grid-column:1/-1;font-size:13px">{BEDRIJF_REGEL}<br>© 2026 Ceilingflow</p>
@@ -1130,7 +1132,7 @@ def privacy():
   <h2>Wie is verantwoordelijk</h2>
   <p>Ceilingflow is een merk van G&amp;C Systems B.V., Kazemat 7, 3905 NR Veenendaal, KvK 09175519, btw NL818579821B01. G&amp;C Systems B.V. is verantwoordelijk voor de verwerking van je gegevens. Vragen stel je via <a href="mailto:{MAIL}">{MAIL}</a> of {PHONE}.</p>
   <h2>Offerteformulier</h2>
-  <p>Vraag je een offerte aan, dan ontvangen we je naam, organisatie, e-mailadres, telefoonnummer, het aantal ruimtes en de grootte daarvan, het product, het aantal units, de kleur, het type locatie en je bericht. Bij de projectofferte komen daar per locatie de naam, de plaats en de gewenste maand bij. We gebruiken die gegevens alleen om je een offerte te sturen en contact met je op te nemen. Je aanvraag bereikt ons als e-mail, via onze eigen server bij Hetzner in de Europese Unie of via FormSubmit (formsubmit.co). FormSubmit is een externe dienst die ingevulde formulieren als e-mail doorstuurt en je een bevestiging kan mailen. Loopt je aanvraag via onze eigen server, dan bewaren we hem daar ook.</p>
+  <p>Vraag je een offerte aan, dan ontvangen we je naam, organisatie, e-mailadres, telefoonnummer, het aantal ruimtes en de grootte daarvan, het product, het aantal units, de kleur, het type locatie en je bericht. Bij de projectofferte komen daar per locatie de naam, de plaats en de gewenste maand bij. Bij een dealeraanvraag ontvangen we je bedrijf, land, soort bedrijf, verwachte aantallen, website, naam, e-mailadres, telefoonnummer en bericht. Kan een dealer in jouw land je beter helpen, dan vragen we eerst of we je gegevens mogen doorgeven. We gebruiken die gegevens alleen om je aanvraag te beantwoorden en contact met je op te nemen. Je aanvraag bereikt ons als e-mail, via onze eigen server bij Hetzner in de Europese Unie of via FormSubmit (formsubmit.co). FormSubmit is een externe dienst die ingevulde formulieren als e-mail doorstuurt en je een bevestiging kan mailen. Loopt je aanvraag via onze eigen server, dan bewaren we hem daar ook.</p>
   <h2>Bestellen en betalen</h2>
   <p>Je winkelmandje staat alleen in je eigen browser tot je gaat afrekenen. Afrekenen gebeurt in de beveiligde Shopify-kassa van onze eigen webwinkel. Daar staat een andere winkelnaam dan Ceilingflow. In de kassa vul je je naam, adres, e-mailadres en betaalgegevens in. Shopify en de betaaldienst die je kiest verwerken die gegevens om je bestelling en betaling af te handelen. Wij gebruiken je gegevens om de bestelling te leveren, de factuur te maken en je de leverdatum te mailen.</p>
   <h2>Bezoekersstatistieken en cookies</h2>
@@ -1449,6 +1451,7 @@ def installateur():
   <div class="bestek"><h3>{BESTEK_KOP}</h3><dl>{''.join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in BESTEK)}</dl></div>
   <textarea id="bestekTekst" hidden aria-hidden="true">{bestek_txt()}</textarea>
   <div class="bk-act"><button class="btn acc" type="button" id="bestekKopie" data-umami-event="bestek-kopie">Kopieer de bestektekst</button><a class="btn ghost" href="/projectofferte/" data-umami-event="naar-projectofferte" data-umami-event-plek="installateur-bestek">Projectofferte aanvragen</a></div>
+  <p class="soft" style="margin-top:18px">Wil je Ceilingflow vast in je aanbod opnemen? Lees hoe je <a href="/dealers/" style="text-decoration:underline">dealer wordt</a>.</p>
   <div class="dl">{dls}</div>
 </div></section>
 ''' + tekstblok('Plaatsen in een<br><em>bestaand</em> plafond.', [
@@ -1586,6 +1589,18 @@ Luchtverplaatsing, rendement, draaiuren en het aantal per ruimte zijn opgaven va
 - {MAIL} · {PHONE}
 - {BEDRIJF_REGEL.replace('&amp;', '&')}
 
+## Dealers
+
+- Voor groothandels, installateurs en plafondbedrijven, dealervoorwaarden op aanvraag: {URL}/dealers/
+
+## English
+
+Ceilingflow is an air circulation fan that takes the place of one tile in a 600 x 600 mm suspended ceiling. It keeps the air in the room moving, does not bring in outdoor air and does not lower the temperature. 27 to 41 W, 5.5 kg, about 40 to 50 dB(A) measured at 1 m, one unit per 12 m² (manufacturer's recommendation). Prices on request. Overview: {URL}/en/ · specification text: {URL}/en/specification/ · become a dealer: {URL}/en/dealers/ · project quote: {URL}/en/quote/
+
+## Français
+
+Ceilingflow est un brasseur d'air qui prend la place d'une dalle dans un faux plafond de 600 x 600 mm. Il met l'air de la pièce en mouvement, n'apporte pas d'air neuf et n'abaisse pas la température. 27 à 41 W, 5,5 kg, environ 40 à 50 dB(A) mesurés à 1 m, un appareil pour 12 m² (recommandation du fabricant). Prix sur demande. Présentation : {URL}/fr/ · texte CCTP : {URL}/fr/cctp/ · devenir distributeur : {URL}/fr/distributeurs/ · devis : {URL}/fr/devis/
+
 ## Pagina's
 
 ''' + '\n'.join(regel) + f'''
@@ -1598,9 +1613,11 @@ def main():
     pages = {'/': index(), '/ventilator/': pdp(), '/scholen/': scholen(), '/kinderopvang/': kinderopvang(), '/kantoor/': kantoor(),
              '/winter/': winter(), '/luchtreiniger/': luchtreiniger(), '/rekenhulp/': rekenhulp(), '/projectofferte/': projectofferte(), '/zorg/': zorg(),
              '/installateur/': installateur(), '/vergelijken/': vergelijken(), '/airco-of-ventilator/': airco(), '/contact/': contact(), '/privacy/': privacy()}
-    for p, html_ in pages.items():
+    vertaald, stil = intl.paginas(sys.modules[__name__])
+    pages.update(vertaald)
+    for p, html_ in {**pages, **stil}.items():
         d = ROOT / p.strip('/') if p != '/' else ROOT
-        d.mkdir(exist_ok=True)
+        d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(html_)
     oud = json.loads(LASTMOD.read_text()) if LASTMOD.exists() else {}
     lm = {}
@@ -1622,7 +1639,7 @@ def main():
     (ROOT / '404.html').write_text(simple('Pagina niet gevonden · Ceilingflow', '/404.html', 'Deze pagina <em>bestaat niet</em>.', 'De pagina die je zoekt is verplaatst of bestaat niet meer.'))
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + ''.join(f'  <url><loc>{URL}{p}</loc><lastmod>{lm[p]["d"]}</lastmod></url>\n' for p in pages) + '</urlset>\n')
-    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /bedankt/\n\nSitemap: {URL}/sitemap.xml\n')
+    (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /bedankt/\nDisallow: /en/thank-you/\nDisallow: /fr/merci/\n\nSitemap: {URL}/sitemap.xml\n')
     (ROOT / 'CNAME').write_text('ceilingflow.nl\n')
     (ROOT / 'llms.txt').write_text(llms(pages))
     sys.path.insert(0, str(ROOT / 'tools'))

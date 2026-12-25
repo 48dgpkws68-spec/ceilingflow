@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Maakt de downloads opnieuw uit dezelfde gegevens als de site: productblad (PDF, 1 A4) en bestektekst (.txt en .docx).
-Draaien na een wijziging van data/feiten.json, SPECS of BESTEK in build.py: python3 tools/downloads.py"""
+Draaien na een wijziging van data/feiten.json, SPECS of BESTEK in build.py: python3 tools/downloads.py
+Alleen andere talen: python3 tools/downloads.py en fr"""
 import base64, datetime, pathlib, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import build as b
 import claims
+import intl
 
 UIT = ROOT / 'downloads'
 UIT.mkdir(exist_ok=True)
@@ -64,6 +66,63 @@ def productblad():
         subprocess.run([CHROME, '--headless=new', '--disable-gpu', f'--user-data-dir={t}/profiel', '--no-pdf-header-footer', '--virtual-time-budget=8000', f'--print-to-pdf={UIT / "ceilingflow-productblad.pdf"}', bron.as_uri()], check=True, capture_output=True, timeout=90)
 
 
+def bestek_taal(T, uit=UIT):
+    """Specificatietekst in een andere taal, .txt en .docx."""
+    from docx import Document
+    from docx.shared import Pt, Cm
+    s, naam = T['spectekst'], intl.FILES[T['taal']]['tekst']
+    (uit / f'{naam}.txt').write_text(intl.spectekst(T))
+    d = Document()
+    nu = datetime.datetime(2026, 12, 25, 9, 0)
+    cp = d.core_properties; cp.author = cp.last_modified_by = 'Ceilingflow'; cp.title = s['kop']; cp.comments = ''; cp.language = T['taal']; cp.created = cp.modified = nu
+    st = d.styles['Normal']; st.font.name = 'Arial'; st.font.size = Pt(10.5); st.paragraph_format.space_after = Pt(4)
+    d.sections[0].page_width, d.sections[0].page_height = Cm(21), Cm(29.7)
+    d.sections[0].left_margin = d.sections[0].right_margin = Cm(2.2)
+    r = d.add_paragraph().add_run(s['kop']); r.bold = True; r.font.size = Pt(14)
+    t = d.add_table(rows=0, cols=2); t.style = 'Table Grid'; t.autofit = False
+    for a, w in s['regels']:
+        c = t.add_row().cells
+        c[0].width, c[1].width = Cm(4.8), Cm(11.8)
+        c[0].paragraphs[0].add_run(a).bold = True; c[1].paragraphs[0].add_run(w)
+    p = d.add_paragraph(); p.paragraph_format.space_before = Pt(12)
+    p.add_run(f"{T['bladtekst']['vraag']}{T['dubbel']}{b.PHONE}, {b.MAIL}, {T['bladtekst']['pad']}")
+    d.save(uit / f'{naam}.docx')
+
+
+def productblad_taal(T, uit=UIT):
+    """Productblad in een andere taal, zelfde opmaak als het Nederlandse, zonder prijs."""
+    x, taal, bd = T['bladtekst'], T['taal'], b.BEDRIJF
+    bron_nl = pathlib.Path(__file__).read_text()
+    css = bron_nl.split('<style>\n@page', 1)[1].split('</style>', 1)[0].replace('{{', '{').replace('}}', '}')
+    img = 'data:image/webp;base64,' + base64.b64encode((ROOT / 'img' / 'wit-hoek.webp').read_bytes()).decode()
+    weg = {T['specs'][i][0] for i in (11, 13, 14)}  # aantal, artikelnummers en frame staan in de rechterkolom
+    specs = ''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in T['specs'] if k not in weg)
+    aantal = ''.join(f'<tr><td>{m} m²</td><td>{b.units(m)[0]}</td><td>{b.units(m)[1]}</td></tr>' for m in (12, 20, 30, 50, 70, 100))
+    html = f'''<!doctype html><html lang="{taal}"><head><meta charset="utf-8"><title>{x['soort']} Ceilingflow</title>{b.FONTS}<style>
+@page{css}</style></head><body>
+<div class="top"><div class="logo">{b.LOGO}<span>Ceiling<i>flow</i></span></div><p>{x['soort']} · {x['datum']}</p></div>
+<div class="kop"><div><h1>{x['h1']}</h1><p>{x['p']}</p></div><img src="{img}" alt=""></div>
+<div class="vier">{''.join(f"<div><b>{a}</b><span>{c}</span></div>" for a, c in x['cijfers'])}</div>
+<div class="twee"><div><h2>{x['data']}</h2><table>{specs}</table><p class="noot">{T['specnoot']}</p></div>
+<div><h2>{x['aantal']}</h2><table class="aantal"><tr>{''.join(f"<th>{k}</th>" for k in x['aantalkop'])}</tr>{aantal}</table><p class="noot">{x['aantalnoot']}</p>
+<div class="blok"><h2>{x['bestel']}</h2><table>{''.join(f"<tr><th>{a}</th><td>{c}</td></tr>" for a, c in x['artikelen'])}</table><p class="noot">{x['bestelnoot']}</p></div>
+<div class="blok"><h2>{x['goed']}</h2><p>{x['goedp']}</p></div></div></div>
+<div class="voet"><div style="white-space:nowrap"><b>{x['pad']}</b><br>{b.PHONE} · {b.MAIL}</div><div>{T['voet']['bedrijf'].format(naam='G&amp;C Systems B.V.', adres=f"{bd['straat']}, {bd['postcode']} {bd['plaats']}", kvk='KvK ' + bd['kvk'], btw=bd['btw']).replace('. ', '.<br>', 2).replace('B.V.<br>', 'B.V. ').replace('B.<br>V', 'B.V')}</div></div>
+</body></html>'''
+    zicht = claims.re.sub(r'\S+@\S+', ' ', claims.zichtbaar(html))
+    fout = [(u, m.group(0)) for pat, u in claims.regels_voor(taal) for m in [claims.re.search(pat, zicht)] if m]
+    if fout:
+        sys.exit(f'productblad {taal} afgekeurd: {fout}')
+    with tempfile.TemporaryDirectory() as t:
+        bron = pathlib.Path(t) / 'blad.html'; bron.write_text(html)
+        subprocess.run([CHROME, '--headless=new', '--disable-gpu', f'--user-data-dir={t}/profiel', '--no-pdf-header-footer', '--virtual-time-budget=8000', f'--print-to-pdf={uit / intl.FILES[taal]["blad"]}', bron.as_uri()], check=True, capture_output=True, timeout=90)
+
+
 if __name__ == '__main__':
-    bestek(); productblad()
+    talen = sys.argv[1:]
+    if not talen:
+        bestek(); productblad()
+    T = intl.teksten(b)
+    for x in talen or ['en', 'fr']:
+        bestek_taal(T[x]); productblad_taal(T[x])
     print('klaar:', *(f'{p.name} {p.stat().st_size // 1024} kB' for p in sorted(UIT.iterdir())))

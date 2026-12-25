@@ -1,0 +1,18 @@
+Air circulation fan for 600 x 600 mm suspended ceiling grids
+
+Description: Supply and install an air circulation fan that takes the place of one tile in a 600 x 600 mm exposed grid suspended ceiling. No ductwork required.
+Function: Circulates the air within the room. The unit does not supply outdoor air, does not filter the air and does not lower the air temperature.
+Airflow: 130 m³/min at high speed (manufacturer’s data at 60 Hz).
+Power input: 27 W at low speed to 41 W at high speed.
+Supply: 220 to 230 V, mains lead with European plug, socket outlet above the ceiling by others.
+Sound pressure level: About 40 dB(A) at low speed, 48 dB(A) at medium speed and 50 dB(A) at high speed, measured at 1 m by an independent test laboratory (ISO 7779).
+Control: Three speeds and rotating air distribution, infrared remote control supplied.
+Dimensions and weight: Unit height 166 mm, weight 5.5 kg.
+Housing: ABS, white or black.
+Environment: Dry indoor spaces.
+Mounting height: More than 2.3 m above finished floor level.
+Sizing: One unit per 12 m² at a ceiling height of 2.5 to 2.8 m (manufacturer’s recommendation).
+Solid ceilings: Surface-mount frame, reference 24-0013 (white) or 24-0113 (black).
+Execution: Remove the ceiling tile, check the load capacity of the ceiling, provide independent suspension where the ceiling manufacturer requires it, place the unit, connect and test.
+Product: Ceilingflow or equal and approved. Reference 24-0009 (white) or 24-0008 (black).
+Unit: Number.
