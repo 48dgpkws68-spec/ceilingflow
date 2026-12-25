@@ -5,7 +5,8 @@ const CEILINGFLOW = {
   VARIANT_ZWART: '66312769372509', // vul hier het Shopify variant-id van Zwart in (alleen cijfers)
   PRICE_EX: 299,
   PRICE_INC: 361.79,
-  FORM_EMAIL: 'nick@gnc-systems.com',
+  FORM_EIGEN: 'https://formulier.1v1battles.com/sn/ceilingflow', // eigen ontvanger: bewaart, stuurt push en mail
+  FORM_RESERVE: 'https://formsubmit.co/nick@gnc-systems.com',    // alleen als de eigen ontvanger niet antwoordt
   NEXT: 'https://ceilingflow.nl/bedankt/'
 };
 
@@ -50,26 +51,69 @@ const CEILINGFLOW = {
   document.addEventListener('click', e => { const b = e.target.closest('[data-set-kleur]'); if (b) setKleur(b.dataset.setKleur); });
   document.querySelectorAll('select[name=kleur]').forEach(s => s.addEventListener('change', () => s.dataset.touched = 1));
 
+  /* ---------- menu op mobiel ---------- */
+  const mb = document.getElementById('menuBtn'), mn = document.getElementById('menu');
+  if (mb && mn) {
+    const zet = aan => { mn.hidden = !aan; mb.setAttribute('aria-expanded', aan); mb.setAttribute('aria-label', aan ? 'Menu sluiten' : 'Menu'); };
+    mb.addEventListener('click', () => zet(mn.hidden));
+    document.addEventListener('click', e => { if (!mn.hidden && (e.target.closest('#menu a') || !e.target.closest('nav.main'))) zet(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !mn.hidden) { zet(false); mb.focus(); } });
+    matchMedia('(min-width:1000px)').addEventListener('change', e => { if (e.matches) zet(false); });
+  }
+
   /* ---------- scroll-reveal ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
   /* ---------- formulier ---------- */
+  /* Eerst naar de eigen ontvanger. Geeft die geen duidelijk "ontvangen" terug, dan gaat dezelfde aanvraag via FormSubmit. */
+  function reserve(f) {
+    f.action = C.FORM_RESERVE;
+    f.insertAdjacentHTML('afterbegin', `<input type="hidden" name="_autoresponse" value="Bedankt voor je offerteaanvraag bij Ceilingflow. Je krijgt binnen 1 werkdag antwoord met het aantal units per ruimte en de prijs. Ter oriëntatie: een unit kost 299 euro excl. btw (361,79 euro incl. btw) en de fabrikant adviseert 1 unit per 12 m². Heb je een plattegrond bij de hand? Beantwoord dan deze mail of bel +31 6 34 33 38 09. Met vriendelijke groet, Ceilingflow · https://ceilingflow.nl"><input type="hidden" name="_subject" value="Offerteaanvraag Ceilingflow"><input type="hidden" name="_template" value="table">`);
+    HTMLFormElement.prototype.submit.call(f);
+  }
   document.querySelectorAll('form[data-offerte]').forEach(f => {
-    f.action = 'https://formsubmit.co/' + C.FORM_EMAIL;
-    f.method = 'POST';
-    f.insertAdjacentHTML('afterbegin', `<input type="hidden" name="_autoresponse" value="Bedankt voor je offerteaanvraag bij Ceilingflow. We nemen binnen 1 werkdag persoonlijk contact met je op, met een offerte op maat voor jouw locatie en een btw-factuur voor je administratie. Ter oriëntatie: de Ceilingflow kost 299 euro excl. btw (361,79 euro incl. btw) per unit. Heb je een plattegrond of het aantal lokalen bij de hand? Beantwoord dan deze mail of bel +31 6 34 33 38 09. Met vriendelijke groet, Ceilingflow · https://ceilingflow.nl"><input type="hidden" name="_subject" value="Offerteaanvraag Ceilingflow"><input type="hidden" name="_next" value="${C.NEXT}"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">`);
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const b = f.querySelector('[type=submit]');
+      if (b.disabled) return;
+      b.disabled = true; b.textContent = 'Bezig met versturen';
+      const st = new AbortController(), t = setTimeout(() => st.abort(), 12000);
+      try {
+        const res = await fetch(C.FORM_EIGEN, {method: 'POST', headers: {Accept: 'application/json'}, body: new URLSearchParams(new FormData(f)), signal: st.signal});
+        const j = await res.json();
+        if (res.ok && j.success === 'true') { location.href = C.NEXT; return; }
+      } catch (x) {} finally { clearTimeout(t); }
+      reserve(f);
+    });
+    /* advies: 1 unit per 12 m² (fabrikant). Vult het aantal units in zolang de bezoeker dat zelf niet deed. */
+    const el = n => f.querySelector('[name=' + n + ']'), adv = f.querySelector('[data-advies]'), a = el('aantal');
+    if (!adv) return;
+    a.addEventListener('input', () => a.dataset.touched = a.value ? 1 : '');
+    const reken = () => {
+      const r = parseInt(el('ruimtes').value), m = parseInt(el('m2_per_ruimte').value);
+      adv.hidden = !(r > 0 && m > 0);
+      if (adv.hidden) { if (!a.dataset.touched) a.value = ''; return; }
+      const per = Math.max(1, Math.round(m / 12)), n = per * r;
+      adv.textContent = `Fabrikantadvies: ${per} ${per === 1 ? 'unit' : 'units'} per ruimte, samen ${n} ${n === 1 ? 'unit' : 'units'}.` + (n < 25 ? ` Dat is €${(n * C.PRICE_EX).toLocaleString('nl-NL')} excl. btw, zonder verzending.` : ' Vanaf 25 units rekenen we met een staffelprijs.');
+      if (!a.dataset.touched) a.value = n;
+    };
+    ['ruimtes', 'm2_per_ruimte'].forEach(n => el(n).addEventListener('input', reken));
   });
+  addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('form[data-offerte] [type=submit]').forEach(b => { b.disabled = false; b.textContent = 'Offerte aanvragen'; }); });
+  /* plakbalk weg zolang het formulier in beeld is */
+  const off = document.getElementById('offerte');
+  if (off) new IntersectionObserver(([e]) => root.classList.toggle('bij-offerte', e.isIntersecting), {rootMargin: '0px 0px -20% 0px'}).observe(off);
   function toOfferte(k, q) {
     const f = document.querySelector('form[data-offerte]');
     if (!f) { location.href = BASE + '?kleur=' + k + '&aantal=' + q + '#offerte'; return; }
     const s = f.querySelector('select[name=kleur]'); if (s) { s.value = byK[k].n; s.dataset.touched = 1; }
-    const a = f.querySelector('[name=aantal]'); if (a && q) a.value = q;
+    const a = f.querySelector('[name=aantal]'); if (a && q) { a.value = q; a.dataset.touched = 1; }
     f.closest('section').scrollIntoView({behavior: 'smooth'});
     setTimeout(() => { const i = f.querySelector('input[name=naam]'); if (i) i.focus({preventScroll: true}); }, 700);
   }
   const qp = new URLSearchParams(location.search).get('aantal');
-  if (qp) document.querySelectorAll('form[data-offerte] [name=aantal]').forEach(a => a.value = Math.max(1, parseInt(qp) || 1));
+  if (qp) document.querySelectorAll('form[data-offerte] [name=aantal]').forEach(a => { a.value = Math.max(1, parseInt(qp) || 1); a.dataset.touched = 1; });
 
   /* ---------- winkelmandje ---------- */
   let cart = [];
@@ -89,8 +133,8 @@ const CEILINGFLOW = {
   const css = `
   .cfc-ov{position:fixed;inset:0;z-index:200;background:rgba(5,6,7,.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .5s}
   .cfc-ov.open{opacity:1;pointer-events:auto}
-  .cfc{position:fixed;top:0;right:0;bottom:0;z-index:201;width:min(440px,100%);background:#f6f7f5;color:#0d0f10;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .7s cubic-bezier(.16,1,.3,1);box-shadow:-30px 0 80px -30px rgba(0,0,0,.4);font-family:'Inter Tight',Inter,system-ui,sans-serif}
-  .cfc.open{transform:none}
+  .cfc{position:fixed;top:0;right:0;bottom:0;z-index:201;width:min(440px,100%);background:#f6f7f5;color:#0d0f10;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .7s cubic-bezier(.16,1,.3,1),visibility 0s .7s;visibility:hidden;font-family:'Inter Tight',Inter,system-ui,sans-serif}
+  .cfc.open{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.16,1,.3,1);box-shadow:-30px 0 80px -30px rgba(0,0,0,.4)}
   .cfc-h{display:flex;justify-content:space-between;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 24px 18px;border-bottom:1px solid rgba(0,0,0,.1)}
   .cfc-h b{font-size:26px;letter-spacing:-.04em}
   .cfc-h button{background:none;border:0;font-size:30px;line-height:1;cursor:pointer;opacity:.6}
@@ -100,7 +144,7 @@ const CEILINGFLOW = {
   .cfc-i .nm{font-weight:600}
   .cfc-i .cl{font-size:13px;opacity:.65}
   .cfc-q{display:inline-flex;align-items:center;margin-top:8px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
-  .cfc-q button{width:32px;height:32px;border:0;background:none;cursor:pointer;font-size:16px}
+  .cfc-q button{width:44px;height:40px;border:0;background:none;cursor:pointer;font-size:16px}
   .cfc-q span{min-width:24px;text-align:center;font-weight:600;font-size:14px}
   .cfc-i .pr{text-align:right;font-weight:600}
   .cfc-i .rm{display:block;margin-top:8px;font-size:12px;opacity:.55;background:none;border:0;cursor:pointer;text-decoration:underline}
@@ -123,7 +167,7 @@ const CEILINGFLOW = {
       <div class="cfc-f">
         <div class="cfc-row"><span>Subtotaal excl. btw</span><span id="cfcEx">€0</span></div>
         <div class="cfc-row t"><span>Incl. btw</span><span id="cfcInc">€0</span></div>
-        <div class="cfc-s">Verzending per bestelling (NL €9,50 · BE €18,50 · DE €24,50 · overig EU €34,50) wordt in de checkout berekend.</div>
+        <div class="cfc-s">Verzending per bestelling: Nederland €9,50, België €18,50. Je ziet de kosten in de kassa voordat je betaalt.</div>
         <a class="cfc-go" id="cfcGo" href="#">Veilig afrekenen</a>
       </div>
     </aside>`);

@@ -1,48 +1,66 @@
 # Ceilingflow
 
-> Stille plafondventilator voor 60x60 systeemplafonds in scholen, kinderopvang, zorg en kantoren. Vervangt een plafondplaat, installatie in minder dan 5 minuten, in Wit en Zwart.
+> Plafondventilator voor 60x60 systeemplafonds in scholen, kinderopvang, zorg en kantoren. Vervangt één plafondplaat en laat de lucht in de ruimte bewegen. Wit of zwart, €299 excl. btw.
 
 ## Kerngegevens
 
-- Prijs € 299 excl. btw (€ 361,79 incl. btw) per unit, exclusief verzendkosten.
-- Verzending per bestelling: NL € 9,50 · BE € 18,50 · DE € 24,50 · overig EU € 34,50; leverdatum per mail na bestelling.
-- Altijd een btw-factuur; offertes voor bulkbestellingen.
-- Luchtreinigers met H13 HEPA en actieve kool: Groot (42 tot 74 m², € 359 incl. btw) en Klein (8 tot 15 m², € 132 incl. btw), https://ceilingflow.nl/luchtreiniger/
-- Contact: nick@gnc-systems.com · +31 6 34 33 38 09 · https://ceilingflow.nl/contact/
+- Prijs €299 excl. btw (€361,79 incl. btw) per unit, exclusief verzendkosten. Afstandsbediening inbegrepen.
+- Verzending kost per bestelling, ongeacht het aantal: Nederland €9,50, België €18,50. Voor levering in een ander land neem je eerst contact met ons op.
+- Na de bestelling volgt de leverdatum per mail. Bij elke bestelling een btw-factuur.
+- Vanaf 25 units een staffelprijs in de offerte.
+- Fabrikantadvies: 1 unit per 12 m² bij een plafondhoogte van 2,5 tot 2,8 meter. Een ruimte van 50 m² komt op 4 units.
+- Stroom: ongeveer 9 cent per werkdag van 8 uur op de hoogste stand (0,33 kWh bij €0,269 per kWh excl. btw, CBS, zakelijk verbruik van 20 tot 500 MWh, eerste helft van 2026).
 
-## Product in het kort
+## Specificaties van de plafondventilator
 
-- Vervangt één plaat in een 60x60 systeemplafond; installatie in minder dan 5 minuten, stekker in het stopcontact.
-- Geluid: 35 dB(A) op de laagste stand, 47 dB(A) op de hoogste stand.
-- Vermogen: 27 W laag, 41 W hoog (ongeveer 0,33 kWh per werkdag van 8 uur op de hoogste stand).
-- IP44, borstelloze motor, afstandsbediening inbegrepen, in Wit en Zwart.
-- Winterstand: op de laagste stand brengt hij warme lucht onder het plafond terug naar werkhoogte.
-- Geen lamp: Ceilingflow vervangt één plafondplaat, de bestaande LED-panelen blijven zitten. Een plafondventilator met lamp voor thuis verkopen we niet. Uitleg: https://ceilingflow.nl/ventilator/#met-lamp
-- Circuleert de lucht in de ruimte, voert geen buitenlucht aan en verlaagt CO2 niet.
+- Rooster: Vervangt één plaat van 60×60 cm
+- Hoogte van de unit: 166 mm
+- Gewicht: 5,5 kg
+- Luchtverplaatsing: 130 m³ per minuut op de hoogste stand
+- Vermogen: 27 W laagste stand, 41 W hoogste stand
+- Rendement: 3,16 m³ per minuut per watt
+- Geluid: 35 dB(A) laagste stand, 47 dB(A) hoogste stand
+- Standen: 3 snelheden en een ronddraaiende luchtstroom
+- Bediening: Afstandsbediening inbegrepen, ook te bedienen op de unit
+- Spanning: 220 tot 230 V, kabel met stekker
+- Motor: Kogellagers, 20.000 draaiuren of meer
+- Schoep: 16 inch, achter een rooster
+- Kast: ABS, wit of zwart
+- Montagehoogte: Hoger dan 2,3 m boven de vloer
+- Aantal per ruimte: 1 unit per 12 m² bij een plafond van 2,5 tot 2,8 m
+- Omgeving: Droge binnenruimtes
+- Vast plafond: Met opbouwframe: wit 24-0013, zwart 24-0113
+- Artikelnummer: 24-0009 (wit), 24-0008 (zwart)
 
-## Voor wie
+Luchtverplaatsing, rendement, geluid, draaiuren en het aantal per ruimte zijn opgaven van de fabrikant.
 
-- Scholen: prijs per lokaal en offerte voor meerdere lokalen, https://ceilingflow.nl/scholen/
-- Kinderopvang: stil tijdens het slaapuurtje, buiten bereik van kinderen, prijs per groepsruimte, https://ceilingflow.nl/kinderopvang/
-- Stookseizoen: https://ceilingflow.nl/winter/
-- Kantoren, vergaderruimtes en praktijkruimtes: 35 dB(A) tijdens vergaderen, ongeveer 0,33 kWh per werkdag, prijs per ruimte, https://ceilingflow.nl/kantoor/
-- Zorg: https://ceilingflow.nl/
+## Wat hij wel en niet doet
 
-## Bestellen
+- Wel: de lucht in de ruimte laten bewegen. Dat voelt op warme dagen verkoelend aan. In het stookseizoen mengt hij op de laagste stand de warme lucht onder het plafond met de rest van de ruimte.
+- Niet: buitenlucht aanvoeren, CO2 verlagen, filteren of de luchttemperatuur verlagen. Hij vervangt dus geen ventilatiesysteem en geen airco.
+- Geen lamp: bestaande LED-panelen blijven zitten. Uitleg: https://ceilingflow.nl/ventilator/#met-lamp
 
-- Direct bestellen (1 of meer units, Wit of Zwart): https://ceilingflow.nl/ventilator/
-- Offerte voor meerdere ruimtes of een bulkbestelling: https://ceilingflow.nl/#offerte
+## Luchtreinigers
 
-## Belangrijkste pagina's
+- H13 HEPA en actieve kool: Groot (42 tot 74 m², €359 incl. btw) en Klein (8 tot 15 m², €132 incl. btw), https://ceilingflow.nl/luchtreiniger/
 
-- [Plafondventilator voor 60x60 systeemplafond · Ceilingflow](https://ceilingflow.nl/): Stille plafondventilator voor 60x60 systeemplafonds in scholen, kinderopvang, zorg en kantoren. €299 excl. btw, Wit of Zwart, in minder dan 5 minuten geplaatst.
-- [Ceilingflow Ventilatie Unit · €299 excl. btw · Wit of Zwart](https://ceilingflow.nl/ventilator/): Bestel de Ceilingflow plafondventilator voor 60x60 systeemplafonds. €299 excl. btw (€361,79 incl.), Wit of Zwart, onder 35 dB, afstandsbediening inbegrepen.
-- [Plafondventilator voor klaslokalen · Ceilingflow voor scholen](https://ceilingflow.nl/scholen/): Stille plafondventilator voor het 60x60 systeemplafond in klaslokalen. Onder 35 dB, niets op de vloer, in 5 minuten geplaatst. €299 excl. btw, offerte per school.
-- [Plafondventilator voor de kinderopvang · Ceilingflow](https://ceilingflow.nl/kinderopvang/): Stille plafondventilator voor de groepsruimte van kinderopvang en peuteropvang. Onder 35 dB voor het slaapuurtje, buiten bereik van kinderen. €299 excl. btw.
-- [Plafondventilator voor kantoor en spreekkamer · Ceilingflow](https://ceilingflow.nl/kantoor/): Stille plafondventilator voor 60x60 systeemplafonds in kantoren en praktijkruimtes. 35 dB(A) tijdens vergaderen, 0,33 kWh per werkdag. €299 excl. btw per ruimte.
-- [Plafondventilator in de winter · warmte omlaag · Ceilingflow](https://ceilingflow.nl/winter/): Warme lucht blijft onder het plafond hangen. Een plafondventilator op lage stand brengt die terug naar beneden. Ceilingflow voor 60x60 plafonds, €299 excl. btw.
+## Bestellen en contact
+
+- Direct bestellen (wit of zwart): https://ceilingflow.nl/ventilator/
+- Offerte voor meerdere ruimtes: https://ceilingflow.nl/contact/#offerte
+- nick@gnc-systems.com · +31 6 34 33 38 09
+- Ceilingflow is een merk van G&C Systems B.V., Kazemat 7, 3905 NR Veenendaal, KvK 09175519, btw NL818579821B01
+
+## Pagina's
+
+- [Plafondventilator voor 60x60 systeemplafond · Ceilingflow](https://ceilingflow.nl/): Plafondventilator die één plaat van je 60x60 systeemplafond vervangt. Vanaf 35 dB(A), 27 tot 41 W, wit of zwart, €299 excl. btw. Voor school, opvang en kantoor.
+- [Ceilingflow plafondventilator 60×60 · €299 excl. btw](https://ceilingflow.nl/ventilator/): Plafondventilator voor het 60x60 systeemplafond. €299 excl. btw (€361,79 incl.), wit of zwart, drie standen vanaf 35 dB(A), 41 W, met afstandsbediening.
+- [Plafondventilator voor klaslokalen en scholen · Ceilingflow](https://ceilingflow.nl/scholen/): Plafondventilator voor het 60x60 systeemplafond in klaslokalen. 35 dB(A) op de laagste stand, niets op de vloer, €299 excl. btw. Met aantal en prijs per lokaal.
+- [Plafondventilator voor de kinderopvang · Ceilingflow](https://ceilingflow.nl/kinderopvang/): Plafondventilator voor groepsruimtes met een 60x60 systeemplafond. Buiten bereik van kinderen, niets op de vloer, €299 excl. btw. Met aantal en prijs per groep.
+- [Plafondventilator voor kantoor en spreekkamer · Ceilingflow](https://ceilingflow.nl/kantoor/): Plafondventilator voor 60x60 systeemplafonds in kantoren en praktijken. Geen ventilator op het bureau, 9 cent stroom per werkdag, €299 excl. btw per unit.
+- [Plafondventilator in de winter · warmte omlaag · Ceilingflow](https://ceilingflow.nl/winter/): Warme lucht blijft onder het plafond hangen. Een plafondventilator op de laagste stand mengt die met de rest van de ruimte. Voor 60x60 plafonds, €299 excl. btw.
 - [Luchtreiniger H13 HEPA voor klas en kantoor · Ceilingflow](https://ceilingflow.nl/luchtreiniger/): Luchtreinigers met H13 HEPA en actieve kool. Groot voor 42 tot 74 m² (CADR 600 m³/u, €296,69 excl. btw), Klein voor 8 tot 15 m² (€109,09 excl. btw).
-- [Contact en offerte · Ceilingflow](https://ceilingflow.nl/contact/): Contact met Ceilingflow: bel +31 6 34 33 38 09, mail nick@gnc-systems.com of vraag een offerte aan voor meerdere lokalen. Reactie binnen 1 werkdag.
+- [Contact en offerte · Ceilingflow](https://ceilingflow.nl/contact/): Contact met Ceilingflow: bel +31 6 34 33 38 09, mail nick@gnc-systems.com of vraag een offerte aan voor meerdere ruimtes. Antwoord binnen 1 werkdag.
 - [Privacyverklaring · Ceilingflow](https://ceilingflow.nl/privacy/): Welke gegevens Ceilingflow.nl verwerkt bij het offerteformulier en bij bestellen, welke diensten we gebruiken en welke rechten je hebt. Geen trackingcookies.
 
-Sitemap met alle pagina's: https://ceilingflow.nl/sitemap.xml
+Sitemap: https://ceilingflow.nl/sitemap.xml
