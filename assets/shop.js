@@ -90,9 +90,12 @@ const CEILINGFLOW = {
         const d2 = new URLSearchParams(d); d2.set('_template', 'table'); d2.set('_autoresponse', AUTO);
         ok = await post(C.FORM_RESERVE, d2);
       }
-      if (ok) { location.href = C.NEXT; return; }
+      if (ok) {
+        if (f.dataset.klaar) { try { umami.track(f.dataset.klaar); } catch (x) {} await new Promise(k => setTimeout(k, 250)); }
+        location.href = C.NEXT; return;
+      }
       const tekst = [...d].filter(([k, v]) => v && k[0] !== '_').map(([k, v]) => k.replace(/_/g, ' ') + ': ' + v).join('\n');
-      fout.innerHTML = 'Versturen lukte niet. <a href="mailto:nick@gnc-systems.com?subject=' + encodeURIComponent('Offerteaanvraag Ceilingflow') + '&body=' + encodeURIComponent(tekst) + '">Stuur je aanvraag als e-mail</a>, alles staat al ingevuld. Bellen kan ook: <a href="tel:+31634333809">+31 6 34 33 38 09</a>.';
+      fout.innerHTML = 'Versturen lukte niet. <a href="mailto:nick@gnc-systems.com?subject=' + encodeURIComponent(d.get('_subject') || 'Offerteaanvraag Ceilingflow') + '&body=' + encodeURIComponent(tekst) + '">Stuur je aanvraag als e-mail</a>, alles staat al ingevuld. Bellen kan ook: <a href="tel:+31634333809">+31 6 34 33 38 09</a>.';
       fout.hidden = false; b.disabled = false; b.textContent = 'Opnieuw proberen';
     });
     /* advies: 1 unit per 12 m² (fabrikant). Vult het aantal units in zolang de bezoeker dat zelf niet deed. */
@@ -220,4 +223,33 @@ const CEILINGFLOW = {
   render();
 
   window.CF = {COLORS, ITEMS, READY, add, open, close, checkoutUrl, eur, setKleur, toOfferte, C};
+})();
+
+/* ---------- rekenen: overal dezelfde regel als units() in build.py ---------- */
+(function () {
+  const C = CF.C, KWH = .041, STAFFEL = 25;
+  const getal = v => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) ? n : 0; };
+  const units = m2 => Math.max(1, Math.ceil(m2 / 12 - .35));
+  const heel = n => Math.round(n).toLocaleString('nl-NL');
+  const woord = (n, een, meer) => heel(n) + ' ' + (n === 1 ? een : meer);
+  const link = (ruimtes, m2, per) => '/projectofferte/?ruimtes=' + ruimtes + '&m2=' + m2 + '&units=' + per;
+  const meet = (naam, el) => { let al; return () => { if (al) return; al = 1; try { umami.track(naam, el ? {plek: el} : undefined); } catch (e) {} }; };
+  Object.assign(CF, {getal, units, heel, woord, link, meet, KWH, STAFFEL});
+
+  /* korte rekenhulp: grootte en aantal ruimtes, meteen units en prijs */
+  document.querySelectorAll('[data-snel]').forEach(s => {
+    const m = s.querySelector('[name=m2]'), r = s.querySelector('[name=ruimtes]'), uit = s.querySelector('[data-uit]'), sub = s.querySelector('[data-sub]'), a = s.querySelector('[data-mee]');
+    const tel = meet('rekenhulp-snel', s.dataset.snel);
+    const reken = () => {
+      const m2 = Math.min(5000, getal(m.value)), n = Math.min(999, Math.floor(getal(r.value)));
+      if (!(m2 > 0 && n > 0)) { uit.textContent = 'Vul je maten in'; sub.textContent = 'Dan zie je hier het aantal units en de prijs.'; a.href = '/projectofferte/'; return; }
+      const per = units(m2), t = per * n;
+      uit.textContent = woord(t, 'unit', 'units') + ' · €' + heel(t * C.PRICE_EX);
+      sub.textContent = (n > 1 ? per + ' per ruimte. ' : '') + 'Prijs excl. btw en verzendkosten.' + (t >= STAFFEL ? ' Vanaf 25 units krijg je in de offerte een staffelprijs.' : '');
+      a.href = link(n, m2, per);
+    };
+    s.addEventListener('input', () => { tel(); reken(); });
+    s.querySelector('form').addEventListener('submit', e => { e.preventDefault(); location.href = a.href; });
+    reken();
+  });
 })();

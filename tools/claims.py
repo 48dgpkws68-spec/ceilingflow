@@ -40,7 +40,7 @@ def zichtbaar(t):
 def controleer(root):
     fouten = []
     paginas = sorted(p for p in root.rglob('*.html') if '.git' not in p.parts)
-    for p in paginas + [root / 'llms.txt', root / 'assets' / 'shop.js']:
+    for p in paginas + [root / 'llms.txt', root / 'assets' / 'shop.js', root / 'assets' / 'rekenhulp.js', root / 'downloads' / 'ceilingflow-bestektekst.txt']:
         ruw = p.read_text()
         t = zichtbaar(ruw) if p.suffix == '.html' else re.sub(r'https?://\S+', ' ', ruw)
         naam = str(p.relative_to(root))
